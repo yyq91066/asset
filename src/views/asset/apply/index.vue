@@ -155,7 +155,11 @@
           </div>
 
           <div class="sheet-label">类别</div>
-          <div class="sheet-value">蓝锐集团/资产申购单模板</div>
+          <div class="sheet-field">
+            <el-form-item prop="category">
+              <el-input v-model="form.category" placeholder="请输入类别" />
+            </el-form-item>
+          </div>
           <div class="sheet-label">申请单编号</div>
           <div class="sheet-value muted">{{ form.applyNo || '提交时系统自动生成' }}</div>
 
@@ -180,6 +184,7 @@
                 type="datetime"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 placeholder="请选择申请日期"
+                disabled
               />
             </el-form-item>
           </div>
