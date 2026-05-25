@@ -163,6 +163,26 @@ export const dynamicRoutes = [
         meta: { title: '修改生成配置', activeMenu: '/tool/gen' }
       }
     ]
+  },
+  {
+    path: '/asset/apply-form',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:apply:add', 'asset:apply:edit'],
+    children: [
+      {
+        path: 'add',
+        component: () => import('@/views/asset/apply/form'),
+        name: 'AssetApplyAdd',
+        meta: { title: '新增资产申购', activeMenu: '/asset/apply', noCache: true }
+      },
+      {
+        path: 'edit/:applyId(\\d+)',
+        component: () => import('@/views/asset/apply/form'),
+        name: 'AssetApplyEdit',
+        meta: { title: '修改资产申购', activeMenu: '/asset/apply', noCache: true }
+      }
+    ]
   }
 ]
 
