@@ -25,7 +25,7 @@
         </div>
 
         <div class="sheet-label">类别</div>
-        <div class="sheet-value">
+        <div class="sheet-field">
           <el-form-item prop="category">
             <el-input v-model="form.category" placeholder="请输入类别" />
           </el-form-item>
@@ -49,13 +49,7 @@
         <div class="sheet-label">申请日期</div>
         <div class="sheet-field">
           <el-form-item prop="applyDate">
-            <el-date-picker
-              v-model="form.applyDate"
-              type="datetime"
-              value-format="YYYY-MM-DD HH:mm:ss"
-              placeholder="请选择申请日期"
-              disabled
-            />
+            <el-input v-model="form.applyDate" disabled />
           </el-form-item>
         </div>
         <div class="sheet-label">是否计划内</div>
