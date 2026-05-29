@@ -17,47 +17,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="规格型号" prop="specModel">
-        <el-input
-          v-model="queryParams.specModel"
-          placeholder="请输入规格型号"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="单位" prop="unit">
-        <el-input
-          v-model="queryParams.unit"
-          placeholder="请输入单位"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="资产类别id" prop="categoryId">
-        <el-input
-          v-model="queryParams.categoryId"
-          placeholder="请输入资产类别id"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="资产类别名称" prop="categoryName">
-        <el-input
-          v-model="queryParams.categoryName"
-          placeholder="请输入资产类别名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="使用部门id" prop="useDeptId">
-        <el-input
-          v-model="queryParams.useDeptId"
-          placeholder="请输入使用部门id"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="使用部门名称" prop="useDeptName">
+      <el-form-item label="使用部门" prop="useDeptName">
         <el-input
           v-model="queryParams.useDeptName"
           placeholder="请输入使用部门名称"
@@ -65,26 +25,10 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="负责人/使用人id" prop="useUserId">
-        <el-input
-          v-model="queryParams.useUserId"
-          placeholder="请输入负责人/使用人id"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="负责人/使用人名称" prop="useUserName">
+      <el-form-item label="负责人" prop="useUserName">
         <el-input
           v-model="queryParams.useUserName"
           placeholder="请输入负责人/使用人名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="存放地点" prop="storageLocation">
-        <el-input
-          v-model="queryParams.storageLocation"
-          placeholder="请输入存放地点"
           clearable
           @keyup.enter="handleQuery"
         />
@@ -139,20 +83,15 @@
 
     <el-table v-loading="loading" :data="cardList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="业务主键" align="center" prop="guid" />
+      <el-table-column label="序号" type="index" width="60" align="left" :index="indexMethod" />
       <el-table-column label="资产编码" align="center" prop="assetCode" />
       <el-table-column label="资产名称" align="center" prop="assetName" />
       <el-table-column label="规格型号" align="center" prop="specModel" />
-      <el-table-column label="单位" align="center" prop="unit" />
-      <el-table-column label="资产类别id" align="center" prop="categoryId" />
-      <el-table-column label="资产类别名称" align="center" prop="categoryName" />
-      <el-table-column label="使用部门id" align="center" prop="useDeptId" />
-      <el-table-column label="使用部门名称" align="center" prop="useDeptName" />
-      <el-table-column label="负责人/使用人id" align="center" prop="useUserId" />
-      <el-table-column label="负责人/使用人名称" align="center" prop="useUserName" />
+      <el-table-column label="使用部门" align="center" prop="useDeptName" />
+      <el-table-column label="负责人" align="center" prop="useUserName" />
       <el-table-column label="存放地点" align="center" prop="storageLocation" />
+      <el-table-column label="资产类别" align="center" prop="categoryName" />
       <el-table-column label="资产状态" align="center" prop="status" />
-      <el-table-column label="备注" align="center" prop="remark" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="View" @click="handleViewData(scope.row)" v-hasPermi="['asset:card:query']">详情</el-button>
@@ -415,6 +354,9 @@ function handleExport() {
     ...queryParams.value
   }, `card_${new Date().getTime()}.xlsx`)
 }
-
+/** 生成序号 */
+function indexMethod(index) {
+  return (queryParams.value.pageNum - 1) * queryParams.value.pageSize + index + 1
+}
 getList()
 </script>
