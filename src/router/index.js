@@ -89,6 +89,19 @@ export const constantRoutes = [
         meta: { title: '个人中心', icon: 'user' }
       }
     ]
+  },
+  {
+    path: '/workflow',
+    component: Layout,
+    hidden: false,
+    children: [
+      {
+        path: 'todo',
+        component: () => import('@/views/workflow/todo/index'),
+        name: 'Todo',
+        meta: { title: '我的待办', icon: 'todo', affix: true }
+      }
+    ]
   }
 ]
 

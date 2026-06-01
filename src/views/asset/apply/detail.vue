@@ -14,6 +14,7 @@
         </el-button>
 
         <el-button
+            v-if="form.status === 'DRAFT'"
             type="primary"
             icon="Promotion"
             @click="submitFlow">
@@ -91,8 +92,21 @@ function getDetail() {
     loading.value = false
   })
 }
-
+/*
+* 改为按照来源返回*/
 function closePage() {
+  const from = route.query.from
+
+  if (from === "todo") {
+    proxy.$tab.closeOpenPage({
+      path: "/workflow/todo",
+      query: {
+        t: Date.now()
+      }
+    })
+    return
+  }
+
   proxy.$tab.closeOpenPage({
     path: "/asset/apply",
     query: {
@@ -101,7 +115,6 @@ function closePage() {
     }
   })
 }
-
 function showValue(value) {
   return value === null || value === undefined || value === "" ? "-" : value
 }

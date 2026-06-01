@@ -216,7 +216,10 @@ function handleUpdate(row) {
 function handleDetail(row) {
   router.push({
     path: "/asset/apply-detail/" + row.applyId,
-    query: { pageNum: queryParams.value.pageNum }
+    query: {
+      from: 'apply',
+      pageNum: queryParams.value.pageNum
+    }
   })
 }
 
