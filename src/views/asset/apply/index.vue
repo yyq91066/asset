@@ -174,6 +174,13 @@ function getList() {
     loading.value = false
   })
 }
+watch(
+    () => route.query.t,
+    () => {
+      queryParams.value.pageNum = Number(route.query.pageNum) || 1
+      getList()
+    }
+)
 
 function handleQuery() {
   queryParams.value.pageNum = 1

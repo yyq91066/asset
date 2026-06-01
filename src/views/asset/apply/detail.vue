@@ -5,7 +5,21 @@
         <div class="page-title">资产申购详情</div>
         <div class="page-subtitle">{{ form.applyNo || "-" }}</div>
       </div>
-      <el-button icon="Back" @click="closePage">返回</el-button>
+      <!-- 右侧按钮区域 -->
+      <div class="page-actions">
+        <el-button
+            icon="Back"
+            @click="closePage">
+          返回
+        </el-button>
+
+        <el-button
+            type="primary"
+            icon="Promotion"
+            @click="submitFlow">
+          提交流程
+        </el-button>
+      </div>
     </div>
 
     <el-skeleton :loading="loading" animated :rows="8">
@@ -48,7 +62,7 @@
 </template>
 
 <script setup name="AssetApplyDetail">
-import { getApply } from "@/api/asset/apply"
+import { getApply ,submitApplyFlow} from "@/api/asset/apply"
 import { parseTime } from "@/utils/ruoyi"
 
 const { proxy } = getCurrentInstance()
@@ -58,6 +72,16 @@ const loading = ref(false)
 const form = ref({})
 const assetApplyItemList = ref([])
 
+function submitFlow() {
+  const applyId = route.params.applyId
+  proxy.$modal.confirm('确认要提交该资产申购流程吗？').then(() => {
+    return submitApplyFlow(applyId)
+  }).then(() => {
+    proxy.$modal.msgSuccess('提交成功')
+    closePage()
+  }).catch(() => {})
+
+}
 function getDetail() {
   loading.value = true
   getApply(route.params.applyId).then(response => {

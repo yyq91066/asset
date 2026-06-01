@@ -8,7 +8,7 @@
       </div>
       <div class="apply-actions">
         <el-button @click="submitForm(0)">暂存</el-button>
-        <el-button type="primary" @click="submitForm(1)">提交</el-button>
+        <el-button type="primary" @click="submitForm('DRAFT')">保存</el-button>
         <el-button @click="closePage">返回</el-button>
       </div>
     </div>

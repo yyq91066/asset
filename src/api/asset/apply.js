@@ -1,5 +1,11 @@
 import request from '@/utils/request'
 
+export function submitApplyFlow(applyId){
+  return request({
+    url: `/asset/requisition/${applyId}/submit`,
+    method: 'post',
+  })
+}
 // 查询资产申购列表
 export function listApply(query) {
   return request({
