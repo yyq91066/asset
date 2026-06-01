@@ -99,7 +99,7 @@
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
     </el-row>
 
-    <el-table v-loading="loading" :data="applyList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="applyList" @selection-change="handleSelectionChange" @cell-click="handleCellClick">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" type="index" width="60" align="center" :index="indexMethod" />
       <el-table-column label="标题" align="center" prop="title" />
@@ -113,8 +113,9 @@
       <el-table-column label="文档状态" align="center" prop="status" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['asset:apply:edit']">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['asset:apply:remove']">删除</el-button>
+          <el-button link type="primary" icon="View" @click.stop="handleDetail(scope.row)" v-hasPermi="['asset:apply:query']">详情</el-button>
+          <el-button link type="primary" icon="Edit" @click.stop="handleUpdate(scope.row)" v-hasPermi="['asset:apply:edit']">修改</el-button>
+          <el-button link type="primary" icon="Delete" @click.stop="handleDelete(scope.row)" v-hasPermi="['asset:apply:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -203,6 +204,20 @@ function handleUpdate(row) {
     path: "/asset/apply-form/edit/" + applyId,
     query: { pageNum: queryParams.value.pageNum }
   })
+}
+
+function handleDetail(row) {
+  router.push({
+    path: "/asset/apply-detail/" + row.applyId,
+    query: { pageNum: queryParams.value.pageNum }
+  })
+}
+
+function handleCellClick(row, column) {
+  if (column.type === "selection" || column.label === "操作") {
+    return
+  }
+  handleDetail(row)
 }
 
 function handleDelete(row) {

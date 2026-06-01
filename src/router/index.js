@@ -183,6 +183,20 @@ export const dynamicRoutes = [
         meta: { title: '修改资产申购', activeMenu: '/asset/apply', noCache: true }
       }
     ]
+  },
+  {
+    path: '/asset/apply-detail',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:apply:query'],
+    children: [
+      {
+        path: ':applyId(\\d+)',
+        component: () => import('@/views/asset/apply/detail'),
+        name: 'AssetApplyDetail',
+        meta: { title: '资产申购详情', activeMenu: '/asset/apply', noCache: true }
+      }
+    ]
   }
 ]
 
