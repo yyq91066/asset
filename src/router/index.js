@@ -90,26 +90,6 @@ export const constantRoutes = [
       }
     ]
   },
-  {
-    path: '/workflow',
-    component: Layout,
-    hidden: false,
-    children: [
-      {
-        path: 'todo',
-        component: () => import('@/views/workflow/todo/index'),
-        name: 'Todo',
-        meta: { title: '我的待办', icon: 'todo', affix: true }
-      },
-      {
-        path: 'todo/approve/:taskId',
-        component: () => import('@/views/workflow/todo/approve'),
-        name: 'TodoApprove',
-        hidden: true,
-        meta: { title: '待办审批', activeMenu: '/workflow/todo', noCache: true }
-      }
-    ]
-  }
 ]
 
 // 动态路由，基于用户权限动态去加载

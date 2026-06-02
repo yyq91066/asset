@@ -132,6 +132,7 @@
 
 <script setup name="Apply">
 import { listApply, delApply } from "@/api/asset/apply"
+import { documentStatusMap } from "@/utils/dictionaries/documentStatus.js"
 
 const { proxy } = getCurrentInstance()
 const router = useRouter()
@@ -170,6 +171,9 @@ function getList() {
   loading.value = true
   listApply(queryParams.value).then(response => {
     applyList.value = response.rows
+    applyList.value.map(item => {
+      item.status = documentStatusMap[item.status] || item.status
+    })
     total.value = response.total
     loading.value = false
   })
