@@ -100,6 +100,13 @@ export const constantRoutes = [
         component: () => import('@/views/workflow/todo/index'),
         name: 'Todo',
         meta: { title: '我的待办', icon: 'todo', affix: true }
+      },
+      {
+        path: 'todo/approve/:taskId',
+        component: () => import('@/views/workflow/todo/approve'),
+        name: 'TodoApprove',
+        hidden: true,
+        meta: { title: '待办审批', activeMenu: '/workflow/todo', noCache: true }
       }
     ]
   }

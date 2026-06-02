@@ -7,3 +7,17 @@ export function listTodoTask() {
         method: 'get'
     })
 }
+export function approveTask(taskId, data){
+    return request({
+        url: `/workflow/task/${taskId}/approve`,
+        method: 'post',
+        data: data
+    })
+}
+export function rejectTask(taskId, data){
+    return request({
+        url: `/workflow/task/${taskId}/reject`,
+        method: 'post',
+        data: data
+    })
+}

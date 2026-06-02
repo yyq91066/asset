@@ -136,11 +136,11 @@ function handleApprove(row) {
       businessId: row.businessId,
       businessNo: row.businessNo,
       businessType: row.businessType,
-      processInstanceId: row.processInstanceId
+      processInstanceId: row.processInstanceId,
+      taskName: row.taskName
     }
   })
 }
-
 onMounted(() => {
   getList()
 })

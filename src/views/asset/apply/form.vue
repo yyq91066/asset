@@ -34,11 +34,12 @@
         <div class="sheet-value muted">{{ form.applyNo || '提交时系统自动生成' }}</div>
 
         <div class="sheet-label">申请人</div>
-        <div class="sheet-field">
-          <el-form-item prop="applyUser">
-            <el-input v-model="form.applyUser" placeholder="请输入申请人" />
-          </el-form-item>
-        </div>
+        <div class="sheet-value muted">{{ form.applyUser || '提交后系统自动带入填表人' }}</div>
+<!--        <div class="sheet-field">-->
+<!--          <el-form-item prop="applyUser">-->
+<!--            <el-input v-model="form.applyUser" placeholder="请输入申请人" />-->
+<!--          </el-form-item>-->
+<!--        </div>-->
         <div class="sheet-label">申请部门</div>
         <div class="sheet-field">
           <el-form-item prop="applyDept">
