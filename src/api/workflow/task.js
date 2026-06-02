@@ -21,3 +21,9 @@ export function rejectTask(taskId, data){
         data: data
     })
 }
+export function listDoneTask(){
+    return request({
+        url: '/workflow/task/done',
+        method: 'get'
+    })
+}
