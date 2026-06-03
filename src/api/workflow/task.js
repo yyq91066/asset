@@ -27,3 +27,9 @@ export function listDoneTask(){
         method: 'get'
     })
 }
+export function listStartProcess(){
+    return request({
+        url: '/workflow/task/start',
+        method: 'get'
+    })
+}
