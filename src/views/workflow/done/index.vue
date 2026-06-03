@@ -9,7 +9,7 @@ const businessType1 = ref()
 
 const getList = () => {
   listDoneTask().then(res => {
-    doneTaskList.value = res || []
+    doneTaskList.value = res.data || []
     doneTaskList.value.map(item => {
       //将英文的业务类型转换成中文
       item.businessType = getbusinessTypeText(item.businessType)
