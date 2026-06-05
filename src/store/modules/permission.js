@@ -7,6 +7,24 @@ import InnerLink from '@/layout/components/InnerLink'
 
 // 匹配views里面所有的.vue文件
 const modules = import.meta.glob('./../../views/**/*.vue')
+const viewAliases = {
+  'asset/apply/index': 'asset/apply/ApplyList',
+  'asset/apply/form': 'asset/apply/ApplyCreate',
+  'asset/apply/detail': 'asset/apply/ApplyView',
+  'asset/card/index': 'asset/card/CardList',
+  'asset/card/create': 'asset/card/CardCreate',
+  'asset/card/update': 'asset/card/CardUpdate',
+  'asset/card/view': 'asset/card/CardView',
+  'asset/provider/index': 'asset/provider/ProviderList',
+  'asset/provider/create': 'asset/provider/ProviderCreate',
+  'asset/provider/update': 'asset/provider/ProviderUpdate',
+  'asset/provider/view': 'asset/provider/ProviderView',
+  'asset/purchase/index': 'asset/purchase/PurchaseList',
+  'asset/purchase/form': 'asset/purchase/PurchaseCreate',
+  'asset/purchase/create': 'asset/purchase/PurchaseCreate',
+  'asset/purchase/update': 'asset/purchase/PurchaseUpdate',
+  'asset/purchase/view': 'asset/purchase/PurchaseView'
+}
 
 const usePermissionStore = defineStore(
   'permission',
@@ -115,9 +133,10 @@ export function filterDynamicRoutes(routes) {
 
 export const loadView = (view) => {
   let res
+  const targetView = viewAliases[view] || view
   for (const path in modules) {
     const dir = path.split('views/')[1].split('.vue')[0]
-    if (dir === view) {
+    if (dir === targetView) {
       res = () => modules[path]()
     }
   }

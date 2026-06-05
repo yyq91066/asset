@@ -165,36 +165,170 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/asset/apply-form',
+    path: '/asset/apply-create',
     component: Layout,
     hidden: true,
-    permissions: ['asset:apply:add', 'asset:apply:edit'],
+    permissions: ['asset:apply:add'],
     children: [
       {
-        path: 'add',
-        component: () => import('@/views/asset/apply/form'),
-        name: 'AssetApplyAdd',
+        path: '',
+        component: () => import('@/views/asset/apply/ApplyCreate'),
+        name: 'ApplyCreate',
         meta: { title: '新增资产申购', activeMenu: '/asset/apply', noCache: true }
-      },
+      }
+    ]
+  },
+  {
+    path: '/asset/apply-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:apply:edit'],
+    children: [
       {
-        path: 'edit/:applyId(\\d+)',
-        component: () => import('@/views/asset/apply/form'),
-        name: 'AssetApplyEdit',
+        path: ':applyId(\\d+)',
+        component: () => import('@/views/asset/apply/ApplyUpdate'),
+        name: 'ApplyUpdate',
         meta: { title: '修改资产申购', activeMenu: '/asset/apply', noCache: true }
       }
     ]
   },
   {
-    path: '/asset/apply-detail',
+    path: '/asset/apply-view',
     component: Layout,
     hidden: true,
     permissions: ['asset:apply:query'],
     children: [
       {
         path: ':applyId(\\d+)',
-        component: () => import('@/views/asset/apply/detail'),
-        name: 'AssetApplyDetail',
+        component: () => import('@/views/asset/apply/ApplyView'),
+        name: 'ApplyView',
         meta: { title: '资产申购详情', activeMenu: '/asset/apply', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/card-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:card:add'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/asset/card/CardCreate'),
+        name: 'CardCreate',
+        meta: { title: '新增资产卡片', activeMenu: '/asset/card', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/card-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:card:edit'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/card/CardUpdate'),
+        name: 'CardUpdate',
+        meta: { title: '修改资产卡片', activeMenu: '/asset/card', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/card-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:card:query'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/card/CardView'),
+        name: 'CardView',
+        meta: { title: '资产卡片详情', activeMenu: '/asset/card', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/provider-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['provider:provider:add'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/asset/provider/ProviderCreate'),
+        name: 'ProviderCreate',
+        meta: { title: '新增供应商', activeMenu: '/asset/provider', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/provider-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['provider:provider:edit'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/provider/ProviderUpdate'),
+        name: 'ProviderUpdate',
+        meta: { title: '修改供应商', activeMenu: '/asset/provider', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/provider-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['provider:provider:query'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/provider/ProviderView'),
+        name: 'ProviderView',
+        meta: { title: '供应商详情', activeMenu: '/asset/provider', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/purchase-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['purchase:purchase:add'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/asset/purchase/PurchaseCreate'),
+        name: 'PurchaseCreate',
+        meta: { title: '新增采购', activeMenu: '/asset/purchase', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/purchase-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['purchase:purchase:edit'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/purchase/PurchaseUpdate'),
+        name: 'PurchaseUpdate',
+        meta: { title: '修改采购', activeMenu: '/asset/purchase', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/purchase-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['purchase:purchase:query'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/purchase/PurchaseView'),
+        name: 'PurchaseView',
+        meta: { title: '采购详情', activeMenu: '/asset/purchase', noCache: true }
       }
     ]
   }
