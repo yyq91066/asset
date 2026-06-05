@@ -6,3 +6,4 @@
 "bracketSameLine": false          //JSX/Vue 标签闭合 > 单独另起一行（配合你下面的单属性换行）
 "singleAttributePerLine": true    //Vue/JSX 标签只要≥2 个属性，强制每个属性独占一行，单个属性仍在同一行
 "vueIndentScriptAndStyle": true   //Vue 文件里<script>和<style>内部代码缩进，标签内代码自动缩进 2 空格
+"bracketSpacing": true            //对象大括号 {} 内侧自动加空格（默认规范）

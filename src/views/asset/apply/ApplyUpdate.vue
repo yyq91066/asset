@@ -47,12 +47,12 @@
         </div>
         <div class="sheet-label">申请单编号</div>
         <div class="sheet-value muted">
-          {{ form.applyNo || "提交时系统自动生成" }}
+          {{ form.applyNo || '提交时系统自动生成' }}
         </div>
 
         <div class="sheet-label">申请人</div>
         <div class="sheet-value muted">
-          {{ form.applyUser || "提交后系统自动带入填表人" }}
+          {{ form.applyUser || '提交后系统自动带入填表人' }}
         </div>
         <div class="sheet-label">申请部门</div>
         <div class="sheet-field">
@@ -270,326 +270,314 @@
 </template>
 
 <script setup name="ApplyUpdate">
-import { ArrowRight } from "@element-plus/icons-vue";
-import {
-  loadAddApply,
-  loadEditApply,
-  addApply,
-  updateApply,
-} from "@/api/asset/apply";
-import { parseTime } from "@/utils/ruoyi";
+  import { ArrowRight } from '@element-plus/icons-vue';
+  import { loadAddApply, loadEditApply, addApply, updateApply } from '@/api/asset/apply';
+  import { parseTime } from '@/utils/ruoyi';
 
-const { proxy } = getCurrentInstance();
-const route = useRoute();
+  const { proxy } = getCurrentInstance();
+  const route = useRoute();
 
-const assetApplyItemList = ref([]);
+  const assetApplyItemList = ref([]);
 
-const data = reactive({
-  form: {},
-  rules: {
-    title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
-    applyType: [{ required: true, message: "请选择方式", trigger: "change" }],
-  },
-});
-
-const { form, rules } = toRefs(data);
-
-const totalAmountText = computed(() => {
-  const amount = Number(form.value.totalAmount || 0);
-  return amount.toFixed(2);
-});
-
-const totalAmountUpperText = computed(() =>
-  digitUppercase(Number(form.value.totalAmount || 0)),
-);
-
-function reset() {
-  form.value = {
-    applyId: null,
-    applyNo: null,
-    title: "资产申购",
-    category: "蓝锐集团/资产申购单模板",
-    applyUser: null,
-    applyDept: null,
-    applyDate: parseTime(new Date(), "{y}-{m}-{d} {h}:{i}:{s}"),
-    isPlan: "1",
-    applyReason: null,
-    applyType: "0",
-    purchaseOpinion: null,
-    totalAmount: 0,
-    status: null,
-    remark: null,
-    createBy: null,
-    createTime: null,
-    updateBy: null,
-    updateTime: null,
-  };
-  assetApplyItemList.value = [];
-  proxy.resetForm("applyRef");
-}
-
-function loadDetail() {
-  const applyId = route.params && route.params.applyId;
-  reset();
-  if (!applyId) {
-    loadAddApply().finally(() => {
-      handleAddAssetApplyItem();
-    });
-    return;
-  }
-  loadEditApply(applyId).then((response) => {
-    form.value = {
-      ...response.data,
-      isPlan: response.data.isPlan != null ? String(response.data.isPlan) : "1",
-      applyType:
-        response.data.applyType != null ? String(response.data.applyType) : "0",
-    };
-    assetApplyItemList.value = response.data.assetApplyItemList || [];
-    updateTotalAmount();
-  });
-}
-
-function submitForm(status) {
-  proxy.$refs["applyRef"].validate((valid) => {
-    if (!valid) {
-      return;
-    }
-    form.value.status = status;
-    form.value.totalAmount = Number(form.value.totalAmount || 0).toFixed(2);
-    form.value.assetApplyItemList = assetApplyItemList.value;
-    const request = form.value.applyId != null ? updateApply : addApply;
-    request(form.value).then(() => {
-      proxy.$modal.msgSuccess(status === "暂存" ? "暂存成功" : "提交成功");
-      closePage();
-    });
-  });
-}
-
-function closePage() {
-  proxy.$tab.closeOpenPage({
-    path: "/asset/apply",
-    query: {
-      t: Date.now(),
-      pageNum: route.query.pageNum,
+  const data = reactive({
+    form: {},
+    rules: {
+      title: [{ required: true, message: '标题不能为空', trigger: 'blur' }],
+      applyType: [{ required: true, message: '请选择方式', trigger: 'change' }],
     },
   });
-}
 
-function handleAddAssetApplyItem() {
-  assetApplyItemList.value.push({
-    assetName: undefined,
-    specModel: undefined,
-    unit: undefined,
-    quantity: 1,
-    estimatedPrice: 0,
-    subtotal: 0,
-    suggestArriveDate: undefined,
-    remark: undefined,
+  const { form, rules } = toRefs(data);
+
+  const totalAmountText = computed(() => {
+    const amount = Number(form.value.totalAmount || 0);
+    return amount.toFixed(2);
   });
-}
 
-function handleDeleteAssetApplyItem(index) {
-  assetApplyItemList.value.splice(index, 1);
-  updateTotalAmount();
-}
+  const totalAmountUpperText = computed(() => digitUppercase(Number(form.value.totalAmount || 0)));
 
-function updateItemSubtotal(row) {
-  const quantity = Number(row.quantity || 0);
-  const price = Number(row.estimatedPrice || 0);
-  row.subtotal = Number((quantity * price).toFixed(2));
-  updateTotalAmount();
-}
-
-function updateTotalAmount() {
-  form.value.totalAmount = assetApplyItemList.value
-    .reduce((sum, item) => sum + Number(item.subtotal || 0), 0)
-    .toFixed(2);
-}
-
-function digitUppercase(n) {
-  if (!n) {
-    return "零元整";
+  function reset() {
+    form.value = {
+      applyId: null,
+      applyNo: null,
+      title: '资产申购',
+      category: '蓝锐集团/资产申购单模板',
+      applyUser: null,
+      applyDept: null,
+      applyDate: parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}'),
+      isPlan: '1',
+      applyReason: null,
+      applyType: '0',
+      purchaseOpinion: null,
+      totalAmount: 0,
+      status: null,
+      remark: null,
+      createBy: null,
+      createTime: null,
+      updateBy: null,
+      updateTime: null,
+    };
+    assetApplyItemList.value = [];
+    proxy.resetForm('applyRef');
   }
-  const fraction = ["角", "分"];
-  const digit = ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"];
-  const unit = [
-    ["元", "万", "亿"],
-    ["", "拾", "佰", "仟"],
-  ];
-  let num = Math.abs(n);
-  let s = "";
-  fraction.forEach((item, index) => {
-    s += (
-      digit[Math.floor(num * 10 * Math.pow(10, index)) % 10] + item
-    ).replace(/零./, "");
-  });
-  s = s || "整";
-  num = Math.floor(num);
-  for (let i = 0; i < unit[0].length && num > 0; i++) {
-    let p = "";
-    for (let j = 0; j < unit[1].length && num > 0; j++) {
-      p = digit[num % 10] + unit[1][j] + p;
-      num = Math.floor(num / 10);
+
+  function loadDetail() {
+    const applyId = route.params && route.params.applyId;
+    reset();
+    if (!applyId) {
+      loadAddApply().finally(() => {
+        handleAddAssetApplyItem();
+      });
+      return;
     }
-    s = p.replace(/(零.)*零$/, "").replace(/^$/, "零") + unit[0][i] + s;
+    loadEditApply(applyId).then((response) => {
+      form.value = {
+        ...response.data,
+        isPlan: response.data.isPlan != null ? String(response.data.isPlan) : '1',
+        applyType: response.data.applyType != null ? String(response.data.applyType) : '0',
+      };
+      assetApplyItemList.value = response.data.assetApplyItemList || [];
+      updateTotalAmount();
+    });
   }
-  return s
-    .replace(/(零.)*零元/, "元")
-    .replace(/(零.)+/g, "零")
-    .replace(/^整$/, "零元整");
-}
 
-loadDetail();
+  function submitForm(status) {
+    proxy.$refs['applyRef'].validate((valid) => {
+      if (!valid) {
+        return;
+      }
+      form.value.status = status;
+      form.value.totalAmount = Number(form.value.totalAmount || 0).toFixed(2);
+      form.value.assetApplyItemList = assetApplyItemList.value;
+      const request = form.value.applyId != null ? updateApply : addApply;
+      request(form.value).then(() => {
+        proxy.$modal.msgSuccess(status === '暂存' ? '暂存成功' : '提交成功');
+        closePage();
+      });
+    });
+  }
+
+  function closePage() {
+    proxy.$tab.closeOpenPage({
+      path: '/asset/apply',
+      query: {
+        t: Date.now(),
+        pageNum: route.query.pageNum,
+      },
+    });
+  }
+
+  function handleAddAssetApplyItem() {
+    assetApplyItemList.value.push({
+      assetName: undefined,
+      specModel: undefined,
+      unit: undefined,
+      quantity: 1,
+      estimatedPrice: 0,
+      subtotal: 0,
+      suggestArriveDate: undefined,
+      remark: undefined,
+    });
+  }
+
+  function handleDeleteAssetApplyItem(index) {
+    assetApplyItemList.value.splice(index, 1);
+    updateTotalAmount();
+  }
+
+  function updateItemSubtotal(row) {
+    const quantity = Number(row.quantity || 0);
+    const price = Number(row.estimatedPrice || 0);
+    row.subtotal = Number((quantity * price).toFixed(2));
+    updateTotalAmount();
+  }
+
+  function updateTotalAmount() {
+    form.value.totalAmount = assetApplyItemList.value.reduce((sum, item) => sum + Number(item.subtotal || 0), 0).toFixed(2);
+  }
+
+  function digitUppercase(n) {
+    if (!n) {
+      return '零元整';
+    }
+    const fraction = ['角', '分'];
+    const digit = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
+    const unit = [
+      ['元', '万', '亿'],
+      ['', '拾', '佰', '仟'],
+    ];
+    let num = Math.abs(n);
+    let s = '';
+    fraction.forEach((item, index) => {
+      s += (digit[Math.floor(num * 10 * Math.pow(10, index)) % 10] + item).replace(/零./, '');
+    });
+    s = s || '整';
+    num = Math.floor(num);
+    for (let i = 0; i < unit[0].length && num > 0; i++) {
+      let p = '';
+      for (let j = 0; j < unit[1].length && num > 0; j++) {
+        p = digit[num % 10] + unit[1][j] + p;
+        num = Math.floor(num / 10);
+      }
+      s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
+    }
+    return s
+      .replace(/(零.)*零元/, '元')
+      .replace(/(零.)+/g, '零')
+      .replace(/^整$/, '零元整');
+  }
+
+  loadDetail();
 </script>
 
 <style scoped>
-.asset-apply-page {
-  background: #fff;
-}
+  .asset-apply-page {
+    background: #fff;
+  }
 
-.apply-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 0 8px 12px;
-  background: #fff;
-  border-bottom: 1px solid #e5e6eb;
-}
-
-.apply-breadcrumb,
-.apply-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.apply-breadcrumb {
-  color: #606266;
-  font-size: 13px;
-}
-
-.sheet-form {
-  padding-top: 18px;
-  color: #303133;
-}
-
-.sheet-title {
-  margin: 0 0 28px;
-  text-align: center;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.sheet-grid {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 150px minmax(0, 1fr);
-  border-top: 1px solid #dcdfe6;
-  border-left: 1px solid #dcdfe6;
-}
-
-.sheet-label,
-.sheet-value,
-.sheet-field {
-  min-height: 42px;
-  padding: 6px 10px;
-  border-right: 1px solid #dcdfe6;
-  border-bottom: 1px solid #dcdfe6;
-}
-
-.sheet-label {
-  display: flex;
-  align-items: center;
-  background: #f5f7fa;
-  font-weight: 500;
-}
-
-.sheet-label.required::after {
-  content: "*";
-  margin-left: 4px;
-  color: #f56c6c;
-}
-
-.sheet-value {
-  display: flex;
-  align-items: center;
-}
-
-.sheet-field :deep(.el-form-item) {
-  margin-bottom: 0;
-}
-
-.sheet-field :deep(.el-input__wrapper),
-.sheet-field :deep(.el-textarea__inner) {
-  box-shadow: none;
-}
-
-.sheet-field :deep(.el-date-editor.el-input),
-.sheet-field :deep(.el-date-editor.el-input__wrapper),
-.sheet-table :deep(.el-date-editor.el-input),
-.sheet-table :deep(.el-date-editor.el-input__wrapper),
-.sheet-table :deep(.el-input-number) {
-  width: 100%;
-}
-
-.span-2 {
-  grid-column: span 2;
-}
-
-.span-3 {
-  grid-column: span 3;
-}
-
-.muted {
-  color: #909399;
-}
-
-.section-title {
-  height: 42px;
-  margin-top: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f7fa;
-  border: 1px solid #dcdfe6;
-  border-bottom: none;
-  font-weight: 500;
-}
-
-.sheet-table {
-  width: 100%;
-}
-
-.sheet-table :deep(.el-input__wrapper) {
-  box-shadow: none;
-}
-
-.sheet-extra {
-  border-top: none;
-}
-
-.amount {
-  font-weight: 600;
-}
-
-@media (max-width: 900px) {
   .apply-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e5e6eb;
+  }
+
+  .apply-breadcrumb,
+  .apply-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .apply-breadcrumb {
+    color: #606266;
+    font-size: 13px;
+  }
+
+  .sheet-form {
+    padding-top: 18px;
+    color: #303133;
+  }
+
+  .sheet-title {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .sheet-grid {
-    grid-template-columns: 120px minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 150px minmax(0, 1fr);
+    border-top: 1px solid #dcdfe6;
+    border-left: 1px solid #dcdfe6;
   }
 
-  .span-2,
-  .span-3 {
-    grid-column: span 1;
+  .sheet-label,
+  .sheet-value,
+  .sheet-field {
+    min-height: 42px;
+    padding: 6px 10px;
+    border-right: 1px solid #dcdfe6;
+    border-bottom: 1px solid #dcdfe6;
   }
-}
+
+  .sheet-label {
+    display: flex;
+    align-items: center;
+    background: #f5f7fa;
+    font-weight: 500;
+  }
+
+  .sheet-label.required::after {
+    content: '*';
+    margin-left: 4px;
+    color: #f56c6c;
+  }
+
+  .sheet-value {
+    display: flex;
+    align-items: center;
+  }
+
+  .sheet-field :deep(.el-form-item) {
+    margin-bottom: 0;
+  }
+
+  .sheet-field :deep(.el-input__wrapper),
+  .sheet-field :deep(.el-textarea__inner) {
+    box-shadow: none;
+  }
+
+  .sheet-field :deep(.el-date-editor.el-input),
+  .sheet-field :deep(.el-date-editor.el-input__wrapper),
+  .sheet-table :deep(.el-date-editor.el-input),
+  .sheet-table :deep(.el-date-editor.el-input__wrapper),
+  .sheet-table :deep(.el-input-number) {
+    width: 100%;
+  }
+
+  .span-2 {
+    grid-column: span 2;
+  }
+
+  .span-3 {
+    grid-column: span 3;
+  }
+
+  .muted {
+    color: #909399;
+  }
+
+  .section-title {
+    height: 42px;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f7fa;
+    border: 1px solid #dcdfe6;
+    border-bottom: none;
+    font-weight: 500;
+  }
+
+  .sheet-table {
+    width: 100%;
+  }
+
+  .sheet-table :deep(.el-input__wrapper) {
+    box-shadow: none;
+  }
+
+  .sheet-extra {
+    border-top: none;
+  }
+
+  .amount {
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .apply-toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-grid {
+      grid-template-columns: 120px minmax(0, 1fr);
+    }
+
+    .span-2,
+    .span-3 {
+      grid-column: span 1;
+    }
+  }
 </style>
