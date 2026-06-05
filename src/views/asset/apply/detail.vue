@@ -63,7 +63,7 @@
 </template>
 
 <script setup name="AssetApplyDetail">
-import { getApply ,submitApplyFlow} from "@/api/asset/apply"
+import { loadViewApply, submitApplyFlow } from "@/api/asset/apply"
 import { parseTime } from "@/utils/ruoyi"
 
 const { proxy } = getCurrentInstance()
@@ -85,7 +85,7 @@ function submitFlow() {
 }
 function getDetail() {
   loading.value = true
-  getApply(route.params.applyId).then(response => {
+  loadViewApply(route.params.applyId).then(response => {
     form.value = response.data || {}
     assetApplyItemList.value = form.value.assetApplyItemList || []
   }).finally(() => {

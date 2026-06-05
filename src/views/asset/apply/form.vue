@@ -161,7 +161,7 @@
 
 <script setup name="AssetApplyForm">
 import { ArrowRight } from "@element-plus/icons-vue"
-import { getApply, addApply, updateApply } from "@/api/asset/apply"
+import { loadAddApply, loadEditApply, addApply, updateApply } from "@/api/asset/apply"
 import { parseTime } from "@/utils/ruoyi"
 
 const { proxy } = getCurrentInstance()
@@ -215,10 +215,12 @@ function loadDetail() {
   const applyId = route.params && route.params.applyId
   reset()
   if (!applyId) {
-    handleAddAssetApplyItem()
+    loadAddApply().finally(() => {
+      handleAddAssetApplyItem()
+    })
     return
   }
-  getApply(applyId).then(response => {
+  loadEditApply(applyId).then(response => {
     form.value = {
       ...response.data,
       isPlan: response.data.isPlan != null ? String(response.data.isPlan) : "1",

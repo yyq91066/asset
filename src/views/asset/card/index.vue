@@ -193,7 +193,7 @@
 </template>
 
 <script setup name="Card">
-import { listCard, getCard, delCard, addCard, updateCard } from "@/api/asset/card.js"
+import { listCard, loadAddCard, loadEditCard, delCard, addCard, updateCard } from "@/api/asset/card.js"
 import CardViewDrawer from "./view.vue"
 
 const { proxy } = getCurrentInstance()
@@ -296,15 +296,17 @@ function handleSelectionChange(selection) {
 /** 新增按钮操作 */
 function handleAdd() {
   reset()
-  open.value = true
-  title.value = "添加资产卡片"
+  loadAddCard().finally(() => {
+    open.value = true
+    title.value = "添加资产卡片"
+  })
 }
 
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset()
   const _guid = row.guid || ids.value
-  getCard(_guid).then(response => {
+  loadEditCard(_guid).then(response => {
     form.value = response.data
     open.value = true
     title.value = "修改资产卡片"

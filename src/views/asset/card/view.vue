@@ -125,7 +125,7 @@
 </template>
 
 <script setup name="CardViewDrawer">
-import { getCard } from '@/api/asset/card.js'
+import { loadViewCard } from '@/api/asset/card.js'
 
 
 const visible = ref(false)
@@ -136,7 +136,7 @@ const open = async (guid) => {
   visible.value = true
   loading.value = true
   try {
-    const res = await getCard(guid)
+    const res = await loadViewCard(guid)
     Object.assign(info, res.data || {})
   } catch (error) {
     console.error('获取资产卡片信息失败:', error)

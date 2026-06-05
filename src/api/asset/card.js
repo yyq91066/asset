@@ -1,44 +1,54 @@
 import request from '@/utils/request'
 
-// 查询资产卡片列表
 export function listCard(query) {
   return request({
-    url: '/asset/card/list',
+    url: '/asset/card/getPageLIst',
     method: 'get',
     params: query
   })
 }
 
-// 查询资产卡片详细
-export function getCard(guid) {
+export function loadAddCard() {
   return request({
-    url: '/asset/card/' + guid,
+    url: '/asset/card/loadAdd',
     method: 'get'
   })
 }
 
-// 新增资产卡片
+export function loadViewCard(guid) {
+  return request({
+    url: '/asset/card/loadView/' + guid,
+    method: 'get'
+  })
+}
+
+export function loadEditCard(guid) {
+  return request({
+    url: '/asset/card/loadEdit/' + guid,
+    method: 'get'
+  })
+}
+
 export function addCard(data) {
   return request({
-    url: '/asset/card',
+    url: '/asset/card/insert',
     method: 'post',
     data: data
   })
 }
 
-// 修改资产卡片
 export function updateCard(data) {
   return request({
-    url: '/asset/card',
+    url: '/asset/card/update',
     method: 'put',
     data: data
   })
 }
 
-// 删除资产卡片
 export function delCard(guid) {
+  const isBatch = Array.isArray(guid)
   return request({
-    url: '/asset/card/' + guid,
+    url: `/asset/card/${isBatch ? 'deleteBatch' : 'deleteOne'}/` + guid,
     method: 'delete'
   })
 }

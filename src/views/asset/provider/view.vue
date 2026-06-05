@@ -91,7 +91,7 @@
 </template>
 
 <script setup name="ProviderViewDrawer">
-import { getProvider } from '@/api/asset/provider/provider'
+import { loadViewProvider } from '@/api/asset/provider/provider'
 
 
 const visible = ref(false)
@@ -102,7 +102,7 @@ const open = async (guid) => {
   visible.value = true
   loading.value = true
   try {
-    const res = await getProvider(guid)
+    const res = await loadViewProvider(guid)
     Object.assign(info, res.data || {})
   } catch (error) {
     console.error('获取供应商信息失败:', error)

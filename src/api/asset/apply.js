@@ -1,50 +1,61 @@
 import request from '@/utils/request'
 
-export function submitApplyFlow(applyId){
+export function submitApplyFlow(applyId) {
   return request({
     url: `/asset/requisition/${applyId}/submit`,
-    method: 'post',
+    method: 'post'
   })
 }
-// 查询资产申购列表
+
 export function listApply(query) {
   return request({
-    url: '/asset/apply/list',
+    url: '/asset/apply/getPageLIst',
     method: 'get',
     params: query
   })
 }
 
-// 查询资产申购详细
-export function getApply(applyId) {
+export function loadAddApply() {
   return request({
-    url: '/asset/apply/' + applyId,
+    url: '/asset/apply/loadAdd',
     method: 'get'
   })
 }
 
-// 新增资产申购
+export function loadViewApply(applyId) {
+  return request({
+    url: '/asset/apply/loadView/' + applyId,
+    method: 'get'
+  })
+}
+
+export function loadEditApply(applyId) {
+  return request({
+    url: '/asset/apply/loadEdit/' + applyId,
+    method: 'get'
+  })
+}
+
 export function addApply(data) {
   return request({
-    url: '/asset/apply',
+    url: '/asset/apply/insert',
     method: 'post',
     data: data
   })
 }
 
-// 修改资产申购
 export function updateApply(data) {
   return request({
-    url: '/asset/apply',
+    url: '/asset/apply/update',
     method: 'put',
     data: data
   })
 }
 
-// 删除资产申购
 export function delApply(applyId) {
+  const isBatch = Array.isArray(applyId)
   return request({
-    url: '/asset/apply/' + applyId,
+    url: `/asset/apply/${isBatch ? 'deleteBatch' : 'deleteOne'}/` + applyId,
     method: 'delete'
   })
 }

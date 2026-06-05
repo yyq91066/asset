@@ -170,7 +170,7 @@
 </template>
 
 <script setup name="Provider">
-import { listProvider, getProvider, delProvider, addProvider, updateProvider } from '@/api/asset/provider/provider'
+import { listProvider, loadAddProvider, loadEditProvider, delProvider, addProvider, updateProvider } from '@/api/asset/provider/provider'
 import ProviderViewDrawer from './view'
 
 const { proxy } = getCurrentInstance()
@@ -370,14 +370,16 @@ function handleSelectionChange(selection) {
 
 function handleAdd() {
   reset()
-  title.value = '新建供应商'
-  open.value = true
+  loadAddProvider().finally(() => {
+    title.value = '新建供应商'
+    open.value = true
+  })
 }
 
 function handleUpdate(row) {
   reset()
   const guid = row.guid || ids.value[0]
-  getProvider(guid).then(response => {
+  loadEditProvider(guid).then(response => {
     form.value = { ...emptyForm(), ...(response.data || {}) }
     mapKeyword.value = form.value.address || ''
     title.value = '修改供应商'

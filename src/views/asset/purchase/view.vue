@@ -161,7 +161,7 @@
 </template>
 
 <script setup name="PurchaseViewDrawer">
-import { getPurchase } from '@/api/asset/purchase/purchase.js'
+import { loadViewPurchase } from '@/api/asset/purchase/purchase.js'
 
 
 const visible = ref(false)
@@ -172,7 +172,7 @@ const open = async (guid) => {
   visible.value = true
   loading.value = true
   try {
-    const res = await getPurchase(guid)
+    const res = await loadViewPurchase(guid)
     Object.assign(info, res.data || {})
   } catch (error) {
     console.error('获取采购模块信息失败:', error)

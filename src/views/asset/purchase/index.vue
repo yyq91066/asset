@@ -319,7 +319,7 @@
 </template>
 
 <script setup name="Purchase">
-import { listPurchase, getPurchase, delPurchase, addPurchase, updatePurchase } from "@/api/asset/purchase/purchase.js"
+import { listPurchase, loadAddPurchase, loadEditPurchase, delPurchase, addPurchase, updatePurchase } from "@/api/asset/purchase/purchase.js"
 import PurchaseViewDrawer from "./view"
 
 const { proxy } = getCurrentInstance()
@@ -430,15 +430,17 @@ function handleSelectionChange(selection) {
 /** 新增按钮操作 */
 function handleAdd() {
   reset()
-  open.value = true
-  title.value = "添加采购模块"
+  loadAddPurchase().finally(() => {
+    open.value = true
+    title.value = "添加采购模块"
+  })
 }
 
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset()
   const _guid = row.guid || ids.value
-  getPurchase(_guid).then(response => {
+  loadEditPurchase(_guid).then(response => {
     form.value = response.data
     assetPurchaseDetailList.value = response.data.assetPurchaseDetailList
     open.value = true

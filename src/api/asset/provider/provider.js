@@ -1,44 +1,54 @@
 import request from '@/utils/request.js'
 
-// 查询供应商列表
 export function listProvider(query) {
   return request({
-    url: '/provider/provider/list',
+    url: '/provider/provider/getPageLIst',
     method: 'get',
     params: query
   })
 }
 
-// 查询供应商详细
-export function getProvider(guid) {
+export function loadAddProvider() {
   return request({
-    url: '/provider/provider/' + guid,
+    url: '/provider/provider/loadAdd',
     method: 'get'
   })
 }
 
-// 新增供应商
+export function loadViewProvider(guid) {
+  return request({
+    url: '/provider/provider/loadView/' + guid,
+    method: 'get'
+  })
+}
+
+export function loadEditProvider(guid) {
+  return request({
+    url: '/provider/provider/loadEdit/' + guid,
+    method: 'get'
+  })
+}
+
 export function addProvider(data) {
   return request({
-    url: '/provider/provider',
+    url: '/provider/provider/insert',
     method: 'post',
     data: data
   })
 }
 
-// 修改供应商
 export function updateProvider(data) {
   return request({
-    url: '/provider/provider',
+    url: '/provider/provider/update',
     method: 'put',
     data: data
   })
 }
 
-// 删除供应商
 export function delProvider(guid) {
+  const isBatch = Array.isArray(guid)
   return request({
-    url: '/provider/provider/' + guid,
+    url: `/provider/provider/${isBatch ? 'deleteBatch' : 'deleteOne'}/` + guid,
     method: 'delete'
   })
 }
