@@ -1,14 +1,26 @@
 <template>
-  <el-drawer title="采购模块详情" v-model="visible" direction="rtl" size="60%" append-to-body :before-close="handleClose" class="detail-drawer">
-    <div v-loading="loading" class="drawer-content">
+  <el-drawer
+    title="采购模块详情"
+    v-model="visible"
+    direction="rtl"
+    size="60%"
+    append-to-body
+    :before-close="handleClose"
+    class="detail-drawer"
+  >
+    <div
+      v-loading="loading"
+      class="drawer-content"
+    >
       <h4 class="section-header">基本信息</h4>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">名称：</label>
-            <span class="info-value plaintext">
-              {{ info.title }}
-            </span>
+            <span class="info-value plaintext"> {{ info.title }} </span>
           </div>
         </el-col>
         <el-col :span="12">
@@ -20,7 +32,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">创建人姓名：</label>
@@ -38,7 +53,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">采购单号：</label>
@@ -56,7 +74,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">采购申请人id：</label>
@@ -74,7 +95,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">备注：</label>
@@ -92,7 +116,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">申请部门：</label>
@@ -110,7 +137,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">合计金额：</label>
@@ -128,7 +158,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">采购事项：</label>
@@ -146,7 +179,10 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="20" class="mb8">
+      <el-row
+        :gutter="20"
+        class="mb8"
+      >
         <el-col :span="12">
           <div class="info-item">
             <label class="info-label">审批通过时间：</label>
@@ -160,31 +196,36 @@
   </el-drawer>
 </template>
 
-<script setup name="PurchaseViewDrawer">
-import { loadViewPurchase } from '@/api/asset/purchase/purchase.js'
+<script setup name="PurchaseView">
+  import { loadViewPurchase } from '@/api/asset/purchase/purchase.js';
 
+  const route = useRoute();
 
-const visible = ref(false)
-const loading = ref(false)
-const info = reactive({})
+  const visible = ref(false);
+  const loading = ref(false);
+  const info = reactive({});
 
-const open = async (guid) => {
-  visible.value = true
-  loading.value = true
-  try {
-    const res = await loadViewPurchase(guid)
-    Object.assign(info, res.data || {})
-  } catch (error) {
-    console.error('获取采购模块信息失败:', error)
-  } finally {
-    loading.value = false
+  const open = async (guid) => {
+    visible.value = true;
+    loading.value = true;
+    try {
+      const res = await loadViewPurchase(guid);
+      Object.assign(info, res.data || {});
+    } catch (error) {
+      console.error('获取采购模块信息失败:', error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  function handleClose() {
+    visible.value = false;
+    Object.keys(info).forEach((key) => delete info[key]);
   }
-}
 
-function handleClose() {
-  visible.value = false
-  Object.keys(info).forEach(key => delete info[key])
-}
+  defineExpose({ open });
 
-defineExpose({ open })
+  if (route.params.guid) {
+    open(route.params.guid);
+  }
 </script>

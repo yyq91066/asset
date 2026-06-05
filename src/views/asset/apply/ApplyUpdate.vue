@@ -8,49 +8,69 @@
       </div>
       <div class="apply-actions">
         <el-button @click="submitForm(0)">暂存</el-button>
-        <el-button type="primary" @click="submitForm('DRAFT')">保存</el-button>
+        <el-button
+          type="primary"
+          @click="submitForm('DRAFT')"
+          >保存</el-button
+        >
         <el-button @click="closePage">返回</el-button>
       </div>
     </div>
 
-    <el-form ref="applyRef" :model="form" :rules="rules" class="sheet-form">
+    <el-form
+      ref="applyRef"
+      :model="form"
+      :rules="rules"
+      class="sheet-form"
+    >
       <h2 class="sheet-title">资产申购单</h2>
 
       <div class="sheet-grid sheet-basic">
         <div class="sheet-label required">标题</div>
         <div class="sheet-field span-3">
           <el-form-item prop="title">
-            <el-input v-model="form.title" placeholder="请输入标题" />
+            <el-input
+              v-model="form.title"
+              placeholder="请输入标题"
+            />
           </el-form-item>
         </div>
 
         <div class="sheet-label">类别</div>
         <div class="sheet-field">
           <el-form-item prop="category">
-            <el-input v-model="form.category" placeholder="请输入类别" />
+            <el-input
+              v-model="form.category"
+              placeholder="请输入类别"
+            />
           </el-form-item>
         </div>
         <div class="sheet-label">申请单编号</div>
-        <div class="sheet-value muted">{{ form.applyNo || '提交时系统自动生成' }}</div>
+        <div class="sheet-value muted">
+          {{ form.applyNo || "提交时系统自动生成" }}
+        </div>
 
         <div class="sheet-label">申请人</div>
-        <div class="sheet-value muted">{{ form.applyUser || '提交后系统自动带入填表人' }}</div>
-<!--        <div class="sheet-field">-->
-<!--          <el-form-item prop="applyUser">-->
-<!--            <el-input v-model="form.applyUser" placeholder="请输入申请人" />-->
-<!--          </el-form-item>-->
-<!--        </div>-->
+        <div class="sheet-value muted">
+          {{ form.applyUser || "提交后系统自动带入填表人" }}
+        </div>
         <div class="sheet-label">申请部门</div>
         <div class="sheet-field">
           <el-form-item prop="applyDept">
-            <el-input v-model="form.applyDept" placeholder="请输入申请部门" />
+            <el-input
+              v-model="form.applyDept"
+              placeholder="请输入申请部门"
+            />
           </el-form-item>
         </div>
 
         <div class="sheet-label">申请日期</div>
         <div class="sheet-field">
           <el-form-item prop="applyDate">
-            <el-input v-model="form.applyDate" disabled />
+            <el-input
+              v-model="form.applyDate"
+              disabled
+            />
           </el-form-item>
         </div>
         <div class="sheet-label">是否计划内</div>
@@ -65,41 +85,103 @@
       </div>
 
       <div class="section-title">申购明细</div>
-      <el-table :data="assetApplyItemList" border class="sheet-table">
-        <el-table-column label="序号" width="70" align="center">
+      <el-table
+        :data="assetApplyItemList"
+        border
+        class="sheet-table"
+      >
+        <el-table-column
+          label="序号"
+          width="70"
+          align="center"
+        >
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
-        <el-table-column label="资产名称" prop="assetName" min-width="180">
+        <el-table-column
+          label="资产名称"
+          prop="assetName"
+          min-width="180"
+        >
           <template #default="scope">
-            <el-input v-model="scope.row.assetName" placeholder="请输入资产名称" />
+            <el-input
+              v-model="scope.row.assetName"
+              placeholder="请输入资产名称"
+            />
           </template>
         </el-table-column>
-        <el-table-column label="规格型号" prop="specModel" min-width="160">
+        <el-table-column
+          label="规格型号"
+          prop="specModel"
+          min-width="160"
+        >
           <template #default="scope">
-            <el-input v-model="scope.row.specModel" placeholder="请输入规格型号" />
+            <el-input
+              v-model="scope.row.specModel"
+              placeholder="请输入规格型号"
+            />
           </template>
         </el-table-column>
-        <el-table-column label="单位" prop="unit" width="110">
+        <el-table-column
+          label="单位"
+          prop="unit"
+          width="110"
+        >
           <template #default="scope">
-            <el-input v-model="scope.row.unit" placeholder="单位" />
+            <el-input
+              v-model="scope.row.unit"
+              placeholder="单位"
+            />
           </template>
         </el-table-column>
-        <el-table-column label="申购数量" prop="quantity" width="130">
+        <el-table-column
+          label="申购数量"
+          prop="quantity"
+          width="130"
+        >
           <template #default="scope">
-            <el-input-number v-model="scope.row.quantity" :min="0" :controls="false" @change="updateItemSubtotal(scope.row)" />
+            <el-input-number
+              v-model="scope.row.quantity"
+              :min="0"
+              :controls="false"
+              @change="updateItemSubtotal(scope.row)"
+            />
           </template>
         </el-table-column>
-        <el-table-column label="预估单价" prop="estimatedPrice" width="130">
+        <el-table-column
+          label="预估单价"
+          prop="estimatedPrice"
+          width="130"
+        >
           <template #default="scope">
-            <el-input-number v-model="scope.row.estimatedPrice" :min="0" :precision="2" :controls="false" @change="updateItemSubtotal(scope.row)" />
+            <el-input-number
+              v-model="scope.row.estimatedPrice"
+              :min="0"
+              :precision="2"
+              :controls="false"
+              @change="updateItemSubtotal(scope.row)"
+            />
           </template>
         </el-table-column>
-        <el-table-column label="小计" prop="subtotal" width="130">
+        <el-table-column
+          label="小计"
+          prop="subtotal"
+          width="130"
+        >
           <template #default="scope">
-            <el-input-number v-model="scope.row.subtotal" :min="0" :precision="2" :controls="false" @change="updateTotalAmount" />
+            <el-input-number
+              v-model="scope.row.subtotal"
+              :min="0"
+              :precision="2"
+              :controls="false"
+              @change="updateTotalAmount"
+            />
           </template>
         </el-table-column>
-        <el-table-column label="建议到货日期" prop="suggestArriveDate" min-width="180">
+        <el-table-column
+          label="建议到货日期"
+          prop="suggestArriveDate"
+          min-width="180"
+        >
           <template #default="scope">
             <el-date-picker
               v-model="scope.row.suggestArriveDate"
@@ -109,12 +191,25 @@
             />
           </template>
         </el-table-column>
-        <el-table-column width="90" align="center">
+        <el-table-column
+          width="90"
+          align="center"
+        >
           <template #header>
-            <el-button link type="primary" icon="CirclePlus" @click="handleAddAssetApplyItem" />
+            <el-button
+              link
+              type="primary"
+              icon="CirclePlus"
+              @click="handleAddAssetApplyItem"
+            />
           </template>
           <template #default="{ $index }">
-            <el-button link type="danger" icon="CircleClose" @click="handleDeleteAssetApplyItem($index)" />
+            <el-button
+              link
+              type="danger"
+              icon="CircleClose"
+              @click="handleDeleteAssetApplyItem($index)"
+            />
           </template>
         </el-table-column>
       </el-table>
@@ -127,7 +222,12 @@
         <div class="sheet-label">申请事由</div>
         <div class="sheet-field span-3">
           <el-form-item prop="applyReason">
-            <el-input v-model="form.applyReason" type="textarea" :rows="4" placeholder="请输入申请事由" />
+            <el-input
+              v-model="form.applyReason"
+              type="textarea"
+              :rows="4"
+              placeholder="请输入申请事由"
+            />
           </el-form-item>
         </div>
 
@@ -144,14 +244,24 @@
         <div class="sheet-label">采购询价意见</div>
         <div class="sheet-field span-3">
           <el-form-item prop="purchaseOpinion">
-            <el-input v-model="form.purchaseOpinion" type="textarea" :rows="4" placeholder="请输入采购询价意见" />
+            <el-input
+              v-model="form.purchaseOpinion"
+              type="textarea"
+              :rows="4"
+              placeholder="请输入采购询价意见"
+            />
           </el-form-item>
         </div>
 
         <div class="sheet-label">备注</div>
         <div class="sheet-field span-3">
           <el-form-item prop="remark">
-            <el-input v-model="form.remark" type="textarea" :rows="3" placeholder="请输入备注" />
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              :rows="3"
+              placeholder="请输入备注"
+            />
           </el-form-item>
         </div>
       </div>
@@ -159,32 +269,39 @@
   </div>
 </template>
 
-<script setup name="AssetApplyForm">
-import { ArrowRight } from "@element-plus/icons-vue"
-import { loadAddApply, loadEditApply, addApply, updateApply } from "@/api/asset/apply"
-import { parseTime } from "@/utils/ruoyi"
+<script setup name="ApplyUpdate">
+import { ArrowRight } from "@element-plus/icons-vue";
+import {
+  loadAddApply,
+  loadEditApply,
+  addApply,
+  updateApply,
+} from "@/api/asset/apply";
+import { parseTime } from "@/utils/ruoyi";
 
-const { proxy } = getCurrentInstance()
-const route = useRoute()
+const { proxy } = getCurrentInstance();
+const route = useRoute();
 
-const assetApplyItemList = ref([])
+const assetApplyItemList = ref([]);
 
 const data = reactive({
   form: {},
   rules: {
     title: [{ required: true, message: "标题不能为空", trigger: "blur" }],
-    applyType: [{ required: true, message: "请选择方式", trigger: "change" }]
-  }
-})
+    applyType: [{ required: true, message: "请选择方式", trigger: "change" }],
+  },
+});
 
-const { form, rules } = toRefs(data)
+const { form, rules } = toRefs(data);
 
 const totalAmountText = computed(() => {
-  const amount = Number(form.value.totalAmount || 0)
-  return amount.toFixed(2)
-})
+  const amount = Number(form.value.totalAmount || 0);
+  return amount.toFixed(2);
+});
 
-const totalAmountUpperText = computed(() => digitUppercase(Number(form.value.totalAmount || 0)))
+const totalAmountUpperText = computed(() =>
+  digitUppercase(Number(form.value.totalAmount || 0)),
+);
 
 function reset() {
   form.value = {
@@ -205,46 +322,47 @@ function reset() {
     createBy: null,
     createTime: null,
     updateBy: null,
-    updateTime: null
-  }
-  assetApplyItemList.value = []
-  proxy.resetForm("applyRef")
+    updateTime: null,
+  };
+  assetApplyItemList.value = [];
+  proxy.resetForm("applyRef");
 }
 
 function loadDetail() {
-  const applyId = route.params && route.params.applyId
-  reset()
+  const applyId = route.params && route.params.applyId;
+  reset();
   if (!applyId) {
     loadAddApply().finally(() => {
-      handleAddAssetApplyItem()
-    })
-    return
+      handleAddAssetApplyItem();
+    });
+    return;
   }
-  loadEditApply(applyId).then(response => {
+  loadEditApply(applyId).then((response) => {
     form.value = {
       ...response.data,
       isPlan: response.data.isPlan != null ? String(response.data.isPlan) : "1",
-      applyType: response.data.applyType != null ? String(response.data.applyType) : "0"
-    }
-    assetApplyItemList.value = response.data.assetApplyItemList || []
-    updateTotalAmount()
-  })
+      applyType:
+        response.data.applyType != null ? String(response.data.applyType) : "0",
+    };
+    assetApplyItemList.value = response.data.assetApplyItemList || [];
+    updateTotalAmount();
+  });
 }
 
 function submitForm(status) {
-  proxy.$refs["applyRef"].validate(valid => {
+  proxy.$refs["applyRef"].validate((valid) => {
     if (!valid) {
-      return
+      return;
     }
-    form.value.status = status
-    form.value.totalAmount = Number(form.value.totalAmount || 0).toFixed(2)
-    form.value.assetApplyItemList = assetApplyItemList.value
-    const request = form.value.applyId != null ? updateApply : addApply
+    form.value.status = status;
+    form.value.totalAmount = Number(form.value.totalAmount || 0).toFixed(2);
+    form.value.assetApplyItemList = assetApplyItemList.value;
+    const request = form.value.applyId != null ? updateApply : addApply;
     request(form.value).then(() => {
-      proxy.$modal.msgSuccess(status === "暂存" ? "暂存成功" : "提交成功")
-      closePage()
-    })
-  })
+      proxy.$modal.msgSuccess(status === "暂存" ? "暂存成功" : "提交成功");
+      closePage();
+    });
+  });
 }
 
 function closePage() {
@@ -252,9 +370,9 @@ function closePage() {
     path: "/asset/apply",
     query: {
       t: Date.now(),
-      pageNum: route.query.pageNum
-    }
-  })
+      pageNum: route.query.pageNum,
+    },
+  });
 }
 
 function handleAddAssetApplyItem() {
@@ -266,54 +384,62 @@ function handleAddAssetApplyItem() {
     estimatedPrice: 0,
     subtotal: 0,
     suggestArriveDate: undefined,
-    remark: undefined
-  })
+    remark: undefined,
+  });
 }
 
 function handleDeleteAssetApplyItem(index) {
-  assetApplyItemList.value.splice(index, 1)
-  updateTotalAmount()
+  assetApplyItemList.value.splice(index, 1);
+  updateTotalAmount();
 }
 
 function updateItemSubtotal(row) {
-  const quantity = Number(row.quantity || 0)
-  const price = Number(row.estimatedPrice || 0)
-  row.subtotal = Number((quantity * price).toFixed(2))
-  updateTotalAmount()
+  const quantity = Number(row.quantity || 0);
+  const price = Number(row.estimatedPrice || 0);
+  row.subtotal = Number((quantity * price).toFixed(2));
+  updateTotalAmount();
 }
 
 function updateTotalAmount() {
   form.value.totalAmount = assetApplyItemList.value
     .reduce((sum, item) => sum + Number(item.subtotal || 0), 0)
-    .toFixed(2)
+    .toFixed(2);
 }
 
 function digitUppercase(n) {
   if (!n) {
-    return "零元整"
+    return "零元整";
   }
-  const fraction = ["角", "分"]
-  const digit = ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"]
-  const unit = [["元", "万", "亿"], ["", "拾", "佰", "仟"]]
-  let num = Math.abs(n)
-  let s = ""
+  const fraction = ["角", "分"];
+  const digit = ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"];
+  const unit = [
+    ["元", "万", "亿"],
+    ["", "拾", "佰", "仟"],
+  ];
+  let num = Math.abs(n);
+  let s = "";
   fraction.forEach((item, index) => {
-    s += (digit[Math.floor(num * 10 * Math.pow(10, index)) % 10] + item).replace(/零./, "")
-  })
-  s = s || "整"
-  num = Math.floor(num)
+    s += (
+      digit[Math.floor(num * 10 * Math.pow(10, index)) % 10] + item
+    ).replace(/零./, "");
+  });
+  s = s || "整";
+  num = Math.floor(num);
   for (let i = 0; i < unit[0].length && num > 0; i++) {
-    let p = ""
+    let p = "";
     for (let j = 0; j < unit[1].length && num > 0; j++) {
-      p = digit[num % 10] + unit[1][j] + p
-      num = Math.floor(num / 10)
+      p = digit[num % 10] + unit[1][j] + p;
+      num = Math.floor(num / 10);
     }
-    s = p.replace(/(零.)*零$/, "").replace(/^$/, "零") + unit[0][i] + s
+    s = p.replace(/(零.)*零$/, "").replace(/^$/, "零") + unit[0][i] + s;
   }
-  return s.replace(/(零.)*零元/, "元").replace(/(零.)+/g, "零").replace(/^整$/, "零元整")
+  return s
+    .replace(/(零.)*零元/, "元")
+    .replace(/(零.)+/g, "零")
+    .replace(/^整$/, "零元整");
 }
 
-loadDetail()
+loadDetail();
 </script>
 
 <style scoped>
