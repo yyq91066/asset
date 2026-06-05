@@ -1,0 +1,27 @@
+# 依赖目录
+node_modules/
+
+# 打包产物
+dist/
+build/
+out/
+
+# 环境配置、静态资源（不需要格式化）
+*.env
+*.env.*
+public/
+static/
+
+# 日志、缓存
+*.log
+.npm/
+.idea/
+.vscode/
+
+# 第三方自动生成文件
+package-lock.json
+yarn.lock
+
+# 后端相关（若依前后端同目录时屏蔽后端代码）
+../ruoyi-admin/
+../ruoyi-framework/

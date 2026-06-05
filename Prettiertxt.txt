@@ -1,0 +1,8 @@
+"printWidth": 100                 //单行代码最大宽度 100 字符，代码超过 100 字符自动换行
+"tabWidth": 2                     //缩进空格数 = 2 个空格，Vue 项目通用规范，不用 tab 制表符，统一 2 空格缩进。
+"semi": true                      //代码语句末尾强制加分号 ;
+"singleQuote": true               //JS/TS 代码统一使用单引号 ' '，禁用双引号 " "
+"trailingComma": "es5"            //对象 / 数组最后一项末尾自动加尾随逗号，兼容 ES5 规范
+"bracketSameLine": false          //JSX/Vue 标签闭合 > 单独另起一行（配合你下面的单属性换行）
+"singleAttributePerLine": true    //Vue/JSX 标签只要≥2 个属性，强制每个属性独占一行，单个属性仍在同一行
+"vueIndentScriptAndStyle": true   //Vue 文件里<script>和<style>内部代码缩进，标签内代码自动缩进 2 空格
