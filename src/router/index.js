@@ -331,6 +331,48 @@ export const dynamicRoutes = [
         meta: { title: '采购详情', activeMenu: '/asset/purchase', noCache: true }
       }
     ]
+  },
+  {
+    path: '/asset/receive-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:receive:add'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/asset/receive/ReceiveCreate'),
+        name: 'ReceiveCreate',
+        meta: { title: '新增资产领用', activeMenu: '/asset/receive', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/receive-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:receive:edit'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/receive/ReceiveUpdate'),
+        name: 'ReceiveUpdate',
+        meta: { title: '修改资产领用', activeMenu: '/asset/receive', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/receive-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:receive:query'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/receive/ReceiveView'),
+        name: 'ReceiveView',
+        meta: { title: '资产领用详情', activeMenu: '/asset/receive', noCache: true }
+      }
+    ]
   }
 ]
 

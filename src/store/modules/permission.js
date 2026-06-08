@@ -23,7 +23,12 @@ const viewAliases = {
   'asset/purchase/form': 'asset/purchase/PurchaseCreate',
   'asset/purchase/create': 'asset/purchase/PurchaseCreate',
   'asset/purchase/update': 'asset/purchase/PurchaseUpdate',
-  'asset/purchase/view': 'asset/purchase/PurchaseView'
+  'asset/purchase/view': 'asset/purchase/PurchaseView',
+  'asset/receive/index': 'asset/receive/ReceiveList',
+  'asset/receive/form': 'asset/receive/ReceiveCreate',
+  'asset/receive/create': 'asset/receive/ReceiveCreate',
+  'asset/receive/update': 'asset/receive/ReceiveUpdate',
+  'asset/receive/view': 'asset/receive/ReceiveView'
 }
 
 const usePermissionStore = defineStore(
