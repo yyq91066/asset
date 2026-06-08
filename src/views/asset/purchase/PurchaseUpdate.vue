@@ -1,220 +1,138 @@
-<template>
-  <div class="app-container">
-    <el-page-header
-      content="修改采购"
-      @back="goBack"
-    />
-
-    <el-form
-      ref="purchaseRef"
-      v-loading="loading"
-      :model="form"
-      label-width="120px"
-      class="asset-form"
-    >
-      <el-row :gutter="20">
-        <el-col
-          v-for="item in formItems"
-          :key="item.prop"
-          :span="12"
-        >
-          <el-form-item
-            :label="item.label"
-            :prop="item.prop"
-          >
-            <el-date-picker
-              v-if="item.type === 'date'"
-              v-model="form[item.prop]"
-              type="date"
-              value-format="YYYY-MM-DD"
-              :placeholder="`请选择${item.label}`"
-              class="full-width"
-            />
-            <el-input
-              v-else
-              v-model="form[item.prop]"
-              :placeholder="`请输入${item.label}`"
-              clearable
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <el-form-item
-            label="备注"
-            prop="remark"
-          >
-            <el-input
-              v-model="form.remark"
-              type="textarea"
-              :rows="4"
-              placeholder="请输入备注"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-
-      <el-divider content-position="center"> 采购明细 </el-divider>
-
-      <el-row
-        :gutter="10"
-        class="mb8"
-      >
-        <el-col :span="1.5">
-          <el-button
-            type="primary"
-            icon="Plus"
-            @click="handleAddDetail"
-          >
-            添加
-          </el-button>
-        </el-col>
-        <el-col :span="1.5">
-          <el-button
-            type="danger"
-            icon="Delete"
-            @click="handleDeleteDetail"
-          >
-            删除
-          </el-button>
-        </el-col>
-      </el-row>
-
-      <el-table
-        :data="detailList"
-        @selection-change="handleDetailSelectionChange"
-      >
-        <el-table-column
-          type="selection"
-          width="50"
-          align="center"
-        />
-        <el-table-column
-          label="序号"
-          width="60"
-        >
-          <template #default="{ $index }">
-            {{ $index + 1 }}
-          </template>
-        </el-table-column>
-        <el-table-column
-          v-for="item in detailItems"
-          :key="item.prop"
-          :label="item.label"
-          :prop="item.prop"
-          width="150"
-        >
-          <template #default="scope">
-            <el-input
-              v-model="scope.row[item.prop]"
-              :placeholder="`请输入${item.label}`"
-            />
-          </template>
-        </el-table-column>
-      </el-table>
-    </el-form>
-
-    <div class="form-actions">
-      <el-button
-        type="primary"
-        @click="submitForm"
-      >
-        保存
-      </el-button>
-      <el-button @click="goBack"> 返回 </el-button>
+﻿<template>
+  <div class="app-container purchase-page">
+    <div class="page-actions">
+      <el-button :loading="saving" @click="submitForm('0')">暂存</el-button>
+      <el-button type="primary" :loading="saving" @click="submitForm('1')">提交</el-button>
+      <el-button @click="goBack">返回</el-button>
     </div>
+
+    <el-form ref="purchaseRef" v-loading="loading" :model="form" :rules="rules" class="sheet-form">
+      <h2 class="sheet-title">采购单</h2>
+
+      <div class="sheet-grid basic-grid">
+        <div class="sheet-label required">标题</div>
+        <div class="sheet-field span-5"><el-form-item prop="title"><el-input v-model="form.title" placeholder="请输入采购单标题" /></el-form-item></div>
+        <div class="sheet-label">类别</div>
+        <div class="sheet-value">{{ form.category }}</div>
+        <div class="sheet-label">申请单编号</div>
+        <div class="sheet-value muted">{{ form.purchaseNo || '（提交时系统自动生成）' }}</div>
+        <div class="sheet-label">申请人</div>
+        <div class="sheet-field"><el-input v-model="form.userName" placeholder="请输入申请人" /></div>
+        <div class="sheet-label">申请日期</div>
+        <div class="sheet-field"><el-date-picker v-model="form.applyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择申请日期" class="full-width" /></div>
+      </div>
+
+      <div class="asset-pick-row">
+        <span class="asset-pick-label">采购单明细</span>
+        <el-button type="primary" @click="handleAddDetail">新增明细</el-button>
+        <el-button @click="handleImportExcel">Excel导入</el-button>
+        <el-button @click="handleDownloadTemplate">Excel模板下载</el-button>
+      </div>
+
+      <el-table :data="detailList" border class="sheet-table">
+        <el-table-column label="序号" type="index" width="70" align="center" />
+        <el-table-column label="资产名称" prop="assetName" min-width="160"><template #default="scope"><el-input v-model="scope.row.assetName" placeholder="资产名称" /></template></el-table-column>
+        <el-table-column label="规格型号" prop="specModel" min-width="140"><template #default="scope"><el-input v-model="scope.row.specModel" placeholder="规格型号" /></template></el-table-column>
+        <el-table-column label="单位" prop="unit" width="100"><template #default="scope"><el-input v-model="scope.row.unit" placeholder="单位" /></template></el-table-column>
+        <el-table-column label="采购数量" prop="purchaseQuantity" width="130"><template #default="scope"><el-input-number v-model="scope.row.purchaseQuantity" :min="0" :precision="2" :controls="false" @change="recalcRow(scope.row)" /></template></el-table-column>
+        <el-table-column label="单价" prop="unitPrice" width="130"><template #default="scope"><el-input-number v-model="scope.row.unitPrice" :min="0" :precision="2" :controls="false" @change="recalcRow(scope.row)" /></template></el-table-column>
+        <el-table-column label="小计" prop="subtotal" width="130"><template #default="scope"><el-input-number v-model="scope.row.subtotal" :min="0" :precision="2" :controls="false" /></template></el-table-column>
+        <el-table-column label="采购人" prop="purchaserName" min-width="140"><template #default="scope"><el-input v-model="scope.row.purchaserName" placeholder="采购人" /></template></el-table-column>
+        <el-table-column label="供应商" prop="supplierName" min-width="160"><template #default="scope"><el-input v-model="scope.row.supplierName" placeholder="供应商"><template #append><el-button icon="Search" @click="chooseSupplier(scope.row)" /></template></el-input></template></el-table-column>
+        <el-table-column label="采购日期" prop="purchaseTime" width="160"><template #default="scope"><el-date-picker v-model="scope.row.purchaseTime" type="date" value-format="YYYY-MM-DD" placeholder="采购日期" class="table-date" /></template></el-table-column>
+        <el-table-column label="备注" prop="remark" min-width="150"><template #default="scope"><el-input v-model="scope.row.remark" placeholder="备注" /></template></el-table-column>
+        <el-table-column label="操作" width="80" align="center" fixed="right"><template #default="{ $index }"><el-button link type="danger" icon="CircleClose" @click="handleDeleteDetail($index)" /></template></el-table-column>
+      </el-table>
+
+      <div class="sheet-grid extra-grid">
+        <div class="sheet-label">合计</div>
+        <div class="sheet-value">{{ totalAmountText }}</div>
+        <div class="sheet-value span-4">（大写）{{ totalAmountText }}</div>
+        <div class="sheet-label">采购事项</div>
+        <div class="sheet-field span-5"><el-form-item prop="purchaseMatter"><el-input v-model="form.purchaseMatter" type="textarea" :rows="4" placeholder="请输入采购事项" /></el-form-item></div>
+        <div class="sheet-label">附件</div>
+        <div class="sheet-field span-5"><file-upload v-model="form.attachment" /></div>
+      </div>
+    </el-form>
   </div>
 </template>
 
 <script setup name="PurchaseUpdate">
-  import { loadEditPurchase, updatePurchase } from '@/api/asset/purchase/purchase.js';
+import { loadEditPurchase, updatePurchase } from '@/api/asset/purchase/purchase.js'
 
-  const { proxy } = getCurrentInstance();
-  const route = useRoute();
-  const loading = ref(false);
-  const form = ref({});
-  const detailList = ref([]);
-  const checkedDetails = ref([]);
+const { proxy } = getCurrentInstance()
+const route = useRoute()
+const loading = ref(false)
+const saving = ref(false)
+const form = ref({})
+const detailList = ref([])
+const rules = { title: [{ required: true, message: '标题不能为空', trigger: 'blur' }] }
 
-  const formItems = [
-    { label: '名称', prop: 'title' },
-    { label: '采购单号', prop: 'purchaseNo' },
-    { label: '采购申请人', prop: 'purchaseUser' },
-    { label: '采购申请日期', prop: 'applyTime', type: 'date' },
-    { label: '类别', prop: 'category' },
-    { label: '申请部门', prop: 'applyDeptName' },
-    { label: '合计金额', prop: 'totalAmount' },
-    { label: '采购事项', prop: 'purchaseMatter' },
-  ];
+const totalAmount = computed(() => detailList.value.reduce((sum, item) => sum + Number(item.subtotal || 0), 0))
+const totalAmountText = computed(() => totalAmount.value.toFixed(2))
 
-  const detailItems = [
-    { label: '资产名称', prop: 'assetName' },
-    { label: '规格型号', prop: 'specModel' },
-    { label: '单位', prop: 'unit' },
-    { label: '申购数量', prop: 'applyQuantity' },
-    { label: '采购数量', prop: 'purchaseQuantity' },
-    { label: '单价', prop: 'unitPrice' },
-    { label: '小计', prop: 'subtotal' },
-    { label: '供应商名称', prop: 'supplierName' },
-  ];
+function nowText() {
+  const d = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:00`
+}
+function dateText() { return nowText().slice(0, 10) }
+function emptyDetail() { return { assetName: '', specModel: '', unit: '', purchaseQuantity: 1, unitPrice: 0, subtotal: 0, purchaserName: '', supplierName: '', purchaseTime: dateText(), remark: '', status: 0 } }
+function recalcRow(row) { row.subtotal = Number(row.purchaseQuantity || 0) * Number(row.unitPrice || 0) }
+function handleAddDetail() { detailList.value.push(emptyDetail()) }
+function handleDeleteDetail(index) { detailList.value.splice(index, 1) }
+function chooseSupplier(row) {
+  proxy.$prompt('请输入供应商名称', '选择供应商', { confirmButtonText: '确定', cancelButtonText: '取消', inputValue: row.supplierName || '' })
+    .then(({ value }) => { row.supplierName = value }).catch(() => {})
+}
+function handleImportExcel() { proxy.$modal.msgWarning('Excel导入接口暂未接入') }
+function handleDownloadTemplate() { proxy.$modal.msgWarning('Excel模板下载暂未接入') }
+function loadDetail() {
+  loading.value = true
+  loadEditPurchase(route.params.guid).then((response) => {
+    form.value = response.data || {}
+    if (!form.value.category) form.value.category = '蓝悦集团/财务管理/固定资产管理/采购单模板'
+    detailList.value = form.value.assetPurchaseDetailList || []
+  }).catch((error) => {
+    proxy.$modal.msgError(error?.msg || '加载资产采购失败')
+  }).finally(() => { loading.value = false })
+}
+function submitForm(status) {
+  proxy.$refs.purchaseRef.validate((valid) => {
+    if (!valid) return
+    saving.value = true
+    detailList.value.forEach(recalcRow)
+    form.value.status = status
+    form.value.totalAmount = totalAmount.value
+    form.value.assetPurchaseDetailList = detailList.value
+    updatePurchase(form.value).then(() => { proxy.$modal.msgSuccess(status === '1' ? '提交成功' : '暂存成功'); goBack() })
+      .catch((error) => { proxy.$modal.msgError(error?.msg || '保存资产采购失败') })
+      .finally(() => { saving.value = false })
+  })
+}
+function goBack() { proxy.$tab.closeOpenPage({ path: '/asset/purchase' }) }
 
-  function loadDetail() {
-    loading.value = true;
-    loadEditPurchase(route.params.guid)
-      .then((response) => {
-        form.value = response.data || {};
-        detailList.value = form.value.assetPurchaseDetailList || [];
-      })
-      .finally(() => {
-        loading.value = false;
-      });
-  }
-
-  function handleAddDetail() {
-    detailList.value.push({});
-  }
-
-  function handleDeleteDetail() {
-    if (!checkedDetails.value.length) {
-      proxy.$modal.msgError('请先选择要删除的采购明细');
-      return;
-    }
-    detailList.value = detailList.value.filter((item) => !checkedDetails.value.includes(item));
-  }
-
-  function handleDetailSelectionChange(selection) {
-    checkedDetails.value = selection;
-  }
-
-  function submitForm() {
-    form.value.assetPurchaseDetailList = detailList.value;
-    updatePurchase(form.value).then(() => {
-      proxy.$modal.msgSuccess('修改成功');
-      goBack();
-    });
-  }
-
-  function goBack() {
-    proxy.$tab.closeOpenPage({
-      path: '/asset/purchase',
-    });
-  }
-
-  loadDetail();
+loadDetail()
 </script>
 
 <style scoped>
-  .asset-form {
-    margin-top: 24px;
-  }
-
-  .full-width {
-    width: 100%;
-  }
-
-  .form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 20px;
-  }
+.purchase-page { background: #fff; }
+.page-actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 18px; }
+.sheet-title { text-align: center; margin: 8px 0 32px; font-size: 22px; font-weight: 700; }
+.sheet-form { color: #303133; }
+.sheet-grid { display: grid; grid-template-columns: 150px 1fr 150px 1fr 150px 1fr; border-top: 1px solid #dcdfe6; border-left: 1px solid #dcdfe6; }
+.sheet-label, .sheet-value, .sheet-field { min-height: 42px; border-right: 1px solid #dcdfe6; border-bottom: 1px solid #dcdfe6; display: flex; align-items: center; padding: 0 10px; }
+.sheet-label { background: #f5f7fa; font-weight: 600; }
+.required::after { content: '*'; color: #f56c6c; margin-left: 4px; }
+.sheet-field :deep(.el-form-item) { width: 100%; margin-bottom: 0; }
+.span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; }
+.muted { color: #606266; }
+.full-width { width: 100%; }
+.asset-pick-row { display: flex; align-items: center; gap: 12px; border: 1px solid #dcdfe6; border-top: 0; padding: 8px 10px; }
+.asset-pick-label { width: 120px; font-weight: 600; }
+.sheet-table { width: 100%; }
+.sheet-table :deep(.el-input-number) { width: 100%; }
+.table-date { width: 140px; }
+.extra-grid { margin-top: 0; }
 </style>

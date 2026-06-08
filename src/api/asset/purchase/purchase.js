@@ -1,54 +1,54 @@
-import request from '@/utils/request';
+﻿import request from '@/utils/request.js'
 
 export function listPurchase(query) {
   return request({
-    url: '/purchase/purchase/getPageLIst',
+    url: '/asset/purchase/getPageList',
     method: 'get',
-    params: query,
-  });
+    params: query
+  })
 }
 
 export function loadAddPurchase() {
   return request({
-    url: '/purchase/purchase/loadAdd',
-    method: 'get',
-  });
+    url: '/asset/purchase/loadAdd',
+    method: 'get'
+  })
 }
 
 export function loadViewPurchase(guid) {
   return request({
-    url: '/purchase/purchase/loadView/' + guid,
-    method: 'get',
-  });
+    url: '/asset/purchase/loadView/' + guid,
+    method: 'get'
+  })
 }
 
 export function loadEditPurchase(guid) {
   return request({
-    url: '/purchase/purchase/loadEdit/' + guid,
-    method: 'get',
-  });
+    url: '/asset/purchase/loadEdit/' + guid,
+    method: 'get'
+  })
 }
 
 export function addPurchase(data) {
   return request({
-    url: '/purchase/purchase/insert',
+    url: '/asset/purchase/insert',
     method: 'post',
-    data: data,
-  });
+    data
+  })
 }
 
 export function updatePurchase(data) {
   return request({
-    url: '/purchase/purchase/update',
-    method: 'put',
-    data: data,
-  });
+    url: '/asset/purchase/update',
+    method: 'post',
+    data
+  })
 }
 
 export function delPurchase(guid) {
-  const isBatch = Array.isArray(guid);
+  const isBatch = Array.isArray(guid)
   return request({
-    url: `/purchase/purchase/${isBatch ? 'deleteBatch' : 'deleteOne'}/` + guid,
-    method: 'delete',
-  });
+    url: `/asset/purchase/${isBatch ? 'deleteBatch' : 'deleteOne'}/` + guid,
+    method: 'post'
+  })
 }
