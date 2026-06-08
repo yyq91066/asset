@@ -22,8 +22,25 @@
             :label="item.label"
             :prop="item.prop"
           >
+            <div
+              v-if="item.prop === 'address'"
+              class="address-field"
+            >
+              <el-input
+                v-model="form.address"
+                placeholder="请输入地址或点击选址"
+                clearable
+              />
+              <el-button
+                type="primary"
+                icon="Location"
+                @click="locationOpen = true"
+              >
+                选址
+              </el-button>
+            </div>
             <el-input
-              v-if="item.type !== 'select'"
+              v-else-if="item.type !== 'select'"
               v-model="form[item.prop]"
               :placeholder="`请输入${item.label}`"
               clearable
@@ -75,14 +92,21 @@
       </el-button>
       <el-button @click="goBack"> 返回 </el-button>
     </div>
+
+    <provider-location-picker
+      v-model="locationOpen"
+      v-model:address="form.address"
+    />
   </div>
 </template>
 
 <script setup name="ProviderCreate">
 import { addProvider, loadAddProvider } from "@/api/asset/provider/provider";
+import ProviderLocationPicker from "./components/ProviderLocationPicker.vue";
 
 const { proxy } = getCurrentInstance();
 const form = ref(emptyForm());
+const locationOpen = ref(false);
 const rules = {
   providerName: [
     { required: true, message: "请输入供应商名称", trigger: "blur" },
@@ -145,6 +169,12 @@ loadAddProvider();
 
 .full-width {
   width: 100%;
+}
+
+.address-field {
+  display: flex;
+  width: 100%;
+  gap: 8px;
 }
 
 .form-actions {

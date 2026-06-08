@@ -1,154 +1,126 @@
 <template>
-  <el-drawer
-    title="供应商详情"
-    v-model="visible"
-    direction="rtl"
-    size="60%"
-    append-to-body
-    :before-close="handleClose"
-    class="detail-drawer"
-  >
-    <div
-      v-loading="loading"
-      class="drawer-content"
-    >
-      <h4 class="section-header">基本信息</h4>
-      <el-row
-        :gutter="20"
-        class="mb8"
-      >
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">供应商名称：</label>
-            <span class="info-value plaintext">
-              {{ info.providerName }}
-            </span>
-          </div>
-        </el-col>
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">供应商级别：</label>
-            <span class="info-value plaintext">
-              {{ info.providerLevel }}
-            </span>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row
-        :gutter="20"
-        class="mb8"
-      >
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">创建人姓名：</label>
-            <span class="info-value plaintext">
-              {{ info.userName }}
-            </span>
-          </div>
-        </el-col>
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">创建时间：</label>
-            <span class="info-value plaintext">
-              {{ parseTime(info.createTime, '{y}-{m}-{d}') }}
-            </span>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row
-        :gutter="20"
-        class="mb8"
-      >
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">联系人名称：</label>
-            <span class="info-value plaintext">
-              {{ info.contactName }}
-            </span>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row
-        :gutter="20"
-        class="mb8"
-      >
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">联系电话：</label>
-            <span class="info-value plaintext">
-              {{ info.contactPhone }}
-            </span>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row
-        :gutter="20"
-        class="mb8"
-      >
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">地址：</label>
-            <span class="info-value plaintext">
-              {{ info.address }}
-            </span>
-          </div>
-        </el-col>
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">备注：</label>
-            <span class="info-value plaintext">
-              {{ info.remark }}
-            </span>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row
-        :gutter="20"
-        class="mb8"
-      >
-        <el-col :span="12">
-          <div class="info-item">
-            <label class="info-label">负责人：</label>
-            <span class="info-value plaintext">
-              {{ info.principalName }}
-            </span>
-          </div>
-        </el-col>
-      </el-row>
+  <div class="app-container provider-detail">
+    <div class="detail-toolbar">
+      <div>
+        <div class="page-title">供应商详情</div>
+        <div class="page-subtitle">{{ showValue(form.providerName) }}</div>
+      </div>
+      <div class="page-actions">
+        <el-button
+          icon="Back"
+          @click="closePage"
+        >
+          返回
+        </el-button>
+      </div>
     </div>
-  </el-drawer>
+
+    <el-skeleton
+      :loading="loading"
+      animated
+      :rows="8"
+    >
+      <el-descriptions
+        title="基本信息"
+        :column="2"
+        border
+      >
+        <el-descriptions-item label="供应商名称">{{ showValue(form.providerName) }}</el-descriptions-item>
+        <el-descriptions-item label="供应商级别">{{ showValue(form.providerLevel) }}</el-descriptions-item>
+        <el-descriptions-item label="联系人">{{ showValue(form.contactName) }}</el-descriptions-item>
+        <el-descriptions-item label="联系电话">{{ showValue(form.contactPhone) }}</el-descriptions-item>
+        <el-descriptions-item label="负责人">{{ showValue(form.principalName) }}</el-descriptions-item>
+        <el-descriptions-item label="状态">{{ statusText(form.status) }}</el-descriptions-item>
+        <el-descriptions-item label="创建人">{{ showValue(form.userName) }}</el-descriptions-item>
+        <el-descriptions-item label="创建时间">{{ parseTime(form.createTime, '{y}-{m}-{d} {h}:{i}') || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="更新时间">{{ parseTime(form.updateTime, '{y}-{m}-{d} {h}:{i}') || '-' }}</el-descriptions-item>
+        <el-descriptions-item
+          label="地址"
+          :span="2"
+        >
+          {{ showValue(form.address) }}
+        </el-descriptions-item>
+        <el-descriptions-item
+          label="备注"
+          :span="2"
+        >
+          {{ showValue(form.remark) }}
+        </el-descriptions-item>
+      </el-descriptions>
+    </el-skeleton>
+  </div>
 </template>
 
 <script setup name="ProviderView">
   import { loadViewProvider } from '@/api/asset/provider/provider';
+  import { parseTime } from '@/utils/ruoyi';
 
+  const { proxy } = getCurrentInstance();
   const route = useRoute();
 
-  const visible = ref(false);
   const loading = ref(false);
-  const info = reactive({});
+  const form = ref({});
 
-  const open = async (guid) => {
-    visible.value = true;
+  function getDetail() {
     loading.value = true;
-    try {
-      const res = await loadViewProvider(guid);
-      Object.assign(info, res.data || {});
-    } catch (error) {
-      console.error('获取供应商信息失败:', error);
-    } finally {
-      loading.value = false;
-    }
-  };
-
-  function handleClose() {
-    visible.value = false;
-    Object.keys(info).forEach((key) => delete info[key]);
+    loadViewProvider(route.params.guid)
+      .then((response) => {
+        form.value = response.data || {};
+      })
+      .finally(() => {
+        loading.value = false;
+      });
   }
 
-  defineExpose({ open });
-
-  if (route.params.guid) {
-    open(route.params.guid);
+  function closePage() {
+    proxy.$tab.closeOpenPage({
+      path: '/asset/provider',
+      query: {
+        t: Date.now(),
+        pageNum: route.query.pageNum,
+      },
+    });
   }
+
+  function showValue(value) {
+    return value === null || value === undefined || value === '' ? '-' : value;
+  }
+
+  function statusText(value) {
+    const statusMap = {
+      0: '禁用',
+      1: '正常',
+    };
+    return statusMap[value] || showValue(value);
+  }
+
+  getDetail();
 </script>
+
+<style scoped>
+  .provider-detail {
+    background: #fff;
+  }
+
+  .detail-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e6eb;
+  }
+
+  .page-title {
+    color: #303133;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .page-subtitle {
+    margin-top: 4px;
+    color: #909399;
+    font-size: 13px;
+  }
+</style>
