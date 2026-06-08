@@ -28,7 +28,12 @@ const viewAliases = {
   'asset/receive/form': 'asset/receive/ReceiveCreate',
   'asset/receive/create': 'asset/receive/ReceiveCreate',
   'asset/receive/update': 'asset/receive/ReceiveUpdate',
-  'asset/receive/view': 'asset/receive/ReceiveView'
+  'asset/receive/view': 'asset/receive/ReceiveView',
+  'asset/return/index': 'asset/return/ReturnList',
+  'asset/return/form': 'asset/return/ReturnCreate',
+  'asset/return/create': 'asset/return/ReturnCreate',
+  'asset/return/update': 'asset/return/ReturnUpdate',
+  'asset/return/view': 'asset/return/ReturnView'
 }
 
 const usePermissionStore = defineStore(

@@ -373,6 +373,48 @@ export const dynamicRoutes = [
         meta: { title: '资产领用详情', activeMenu: '/asset/receive', noCache: true }
       }
     ]
+  },
+  {
+    path: '/asset/return-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:return:add'],
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/asset/return/ReturnCreate'),
+        name: 'ReturnCreate',
+        meta: { title: '新增资产归还', activeMenu: '/asset/return', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/return-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:return:edit'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/return/ReturnUpdate'),
+        name: 'ReturnUpdate',
+        meta: { title: '修改资产归还', activeMenu: '/asset/return', noCache: true }
+      }
+    ]
+  },
+  {
+    path: '/asset/return-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:return:query'],
+    children: [
+      {
+        path: ':guid(\\d+)',
+        component: () => import('@/views/asset/return/ReturnView'),
+        name: 'ReturnView',
+        meta: { title: '资产归还详情', activeMenu: '/asset/return', noCache: true }
+      }
+    ]
   }
 ]
 
