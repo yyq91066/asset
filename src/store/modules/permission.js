@@ -53,7 +53,17 @@ const viewAliases = {
   'asset/change/form': 'asset/change/ChangeCreate',
   'asset/change/create': 'asset/change/ChangeCreate',
   'asset/change/update': 'asset/change/ChangeUpdate',
-  'asset/change/view': 'asset/change/ChangeView'
+  'asset/change/view': 'asset/change/ChangeView',
+  'asset/disposal/index': 'asset/disposal/DisposalList',
+  'asset/disposal/form': 'asset/disposal/DisposalCreate',
+  'asset/disposal/create': 'asset/disposal/DisposalCreate',
+  'asset/disposal/update': 'asset/disposal/DisposalUpdate',
+  'asset/disposal/view': 'asset/disposal/DisposalView',
+  'asset/inventory/index': 'asset/inventory/InventoryList',
+  'asset/inventory/form': 'asset/inventory/InventoryCreate',
+  'asset/inventory/create': 'asset/inventory/InventoryCreate',
+  'asset/inventory/update': 'asset/inventory/InventoryUpdate',
+  'asset/inventory/view': 'asset/inventory/InventoryView'
 }
 
 const usePermissionStore = defineStore(

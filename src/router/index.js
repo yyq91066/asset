@@ -438,6 +438,48 @@ export const dynamicRoutes = [
     children: [{ path: ':guid(\\d+)', component: () => import('@/views/asset/change/ChangeView'), name: 'ChangeView', meta: { title: '资产变更详情', activeMenu: '/asset/change', noCache: true } }]
   },
   {
+    path: '/asset/disposal-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:disposal:add'],
+    children: [{ path: '', component: () => import('@/views/asset/disposal/DisposalCreate'), name: 'DisposalCreate', meta: { title: '新增资产处置', activeMenu: '/asset/disposal', noCache: true } }]
+  },
+  {
+    path: '/asset/disposal-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:disposal:edit'],
+    children: [{ path: ':guid(\\d+)', component: () => import('@/views/asset/disposal/DisposalUpdate'), name: 'DisposalUpdate', meta: { title: '修改资产处置', activeMenu: '/asset/disposal', noCache: true } }]
+  },
+  {
+    path: '/asset/disposal-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:disposal:query'],
+    children: [{ path: ':guid(\\d+)', component: () => import('@/views/asset/disposal/DisposalView'), name: 'DisposalView', meta: { title: '资产处置详情', activeMenu: '/asset/disposal', noCache: true } }]
+  },
+  {
+    path: '/asset/inventory-create',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:inventory:add'],
+    children: [{ path: '', component: () => import('@/views/asset/inventory/InventoryCreate'), name: 'InventoryCreate', meta: { title: '新增资产盘点', activeMenu: '/asset/inventory', noCache: true } }]
+  },
+  {
+    path: '/asset/inventory-update',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:inventory:edit'],
+    children: [{ path: ':guid(\\d+)', component: () => import('@/views/asset/inventory/InventoryUpdate'), name: 'InventoryUpdate', meta: { title: '修改资产盘点', activeMenu: '/asset/inventory', noCache: true } }]
+  },
+  {
+    path: '/asset/inventory-view',
+    component: Layout,
+    hidden: true,
+    permissions: ['asset:inventory:query'],
+    children: [{ path: ':guid(\\d+)', component: () => import('@/views/asset/inventory/InventoryView'), name: 'InventoryView', meta: { title: '资产盘点详情', activeMenu: '/asset/inventory', noCache: true } }]
+  },
+  {
     path: '/asset/receive-create',
     component: Layout,
     hidden: true,
