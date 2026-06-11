@@ -182,7 +182,7 @@
         width="180"
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.applyDate, '{y}-{m}-{d}') }}</span>
+          <span>{{ parseTime(scope.row.applyDate, '{y}-{m}-{d} {h}:{i}') }}</span>
         </template>
       </el-table-column>
       <el-table-column
@@ -266,6 +266,8 @@
       purchaseOpinion: undefined,
       totalAmount: undefined,
       status: undefined,
+      orderByColumn: 'applyDate',
+      isAsc: 'descending',
     },
   });
 
@@ -287,7 +289,7 @@
     () => {
       queryParams.value.pageNum = Number(route.query.pageNum) || 1;
       getList();
-    }
+    },
   );
 
   function handleQuery() {
@@ -358,7 +360,7 @@
       {
         ...queryParams.value,
       },
-      `apply_${new Date().getTime()}.xlsx`
+      `apply_${new Date().getTime()}.xlsx`,
     );
   }
 

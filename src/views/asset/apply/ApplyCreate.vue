@@ -55,13 +55,8 @@
           {{ form.applyUser || '提交后系统自动带入填表人' }}
         </div>
         <div class="sheet-label">申请部门</div>
-        <div class="sheet-field">
-          <el-form-item prop="applyDept">
-            <el-input
-              v-model="form.applyDept"
-              placeholder="请输入申请部门"
-            />
-          </el-form-item>
+        <div class="sheet-value muted">
+          {{ form.applyDept || '提交后系统自动带入部门' }}
         </div>
 
         <div class="sheet-label">申请日期</div>

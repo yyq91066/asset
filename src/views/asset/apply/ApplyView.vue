@@ -41,7 +41,7 @@
         <el-descriptions-item label="文档状态">{{ statusText(form.status) }}</el-descriptions-item>
         <el-descriptions-item label="申请人">{{ showValue(form.applyUser) }}</el-descriptions-item>
         <el-descriptions-item label="申请部门">{{ showValue(form.applyDept) }}</el-descriptions-item>
-        <el-descriptions-item label="申请日期">{{ parseTime(form.applyDate, '{y}-{m}-{d}') || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="申请日期">{{ parseTime(form.applyDate, '{y}-{m}-{d} {h}:{i}') || '-' }}</el-descriptions-item>
         <el-descriptions-item label="是否计划内">{{ planText(form.isPlan) }}</el-descriptions-item>
         <el-descriptions-item label="方式">{{ applyTypeText(form.applyType) }}</el-descriptions-item>
         <el-descriptions-item label="合计金额">{{ amountText(form.totalAmount) }}</el-descriptions-item>
