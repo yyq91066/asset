@@ -35,14 +35,10 @@
         <div class="sheet-label">类别</div>
         <div class="sheet-value">{{ form.category }}</div>
         <div class="sheet-label">申请单编号</div>
-        <div class="sheet-value muted">{{ form.purchaseNo || '（提交时系统自动生成）' }}</div>
+        <div class="sheet-value muted">{{ '（提交时系统自动生成）' }}</div>
         <div class="sheet-label">申请人</div>
-        <div class="sheet-field">
-          <el-input
-            v-model="form.userName"
-            placeholder="请输入申请人"
-          />
-        </div>
+        <div class="sheet-value muted">{{ '（提交时系统自动生成）' }}</div>
+
         <div class="sheet-label">申请日期</div>
         <div class="sheet-field">
           <el-date-picker
@@ -51,12 +47,18 @@
             value-format="YYYY-MM-DD HH:mm:ss"
             placeholder="请选择申请日期"
             class="full-width"
+            disabled
           />
         </div>
       </div>
 
       <div class="asset-pick-row">
         <span class="asset-pick-label">采购单明细</span>
+        <el-button
+          type="primary"
+          @click="selectApply"
+          >选择申购单</el-button
+        >
         <el-button
           type="primary"
           @click="handleAddDetail"
@@ -214,11 +216,18 @@
         <div class="sheet-field span-5"><file-upload v-model="form.attachment" /></div>
       </div>
     </el-form>
+    <select-apply-dialog
+      v-model="selectApplyOpen"
+      :query-params="applyQueryParams"
+      @select="handleApplySelected"
+    />
   </div>
 </template>
 
 <script setup name="PurchaseCreate">
-  import { addPurchase, loadAddPurchase } from '@/api/asset/purchase/purchase.js';
+  import { addPurchase, loadAddPurchase, listApplyItemToBePurchase } from '@/api/asset/purchase/purchase.js';
+  import SelectApplyDialog from './SelectApplyDialog.vue';
+  import { parseTime } from '@/utils/ruoyi.js';
 
   const { proxy } = getCurrentInstance();
   const saving = ref(false);
@@ -229,6 +238,8 @@
   const totalAmount = computed(() => detailList.value.reduce((sum, item) => sum + Number(item.subtotal || 0), 0));
   const totalAmountText = computed(() => totalAmount.value.toFixed(2));
 
+  const applyQueryParams = ref({});
+  const selectApplyItem = ref(false);
   function nowText() {
     const d = new Date();
     const pad = (n) => String(n).padStart(2, '0');
@@ -239,12 +250,13 @@
   }
   function emptyForm() {
     return {
+      applyId: null,
       guid: null,
       title: '',
       category: '蓝悦集团/财务管理/固定资产管理/采购单模板',
       purchaseNo: '',
       userName: '',
-      applyTime: nowText(),
+      applyTime: parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}'),
       status: '0',
       totalAmount: 0,
       purchaseMatter: '',
@@ -253,6 +265,7 @@
   }
   function emptyDetail() {
     return {
+      applyId: '',
       assetName: '',
       specModel: '',
       unit: '',
@@ -266,11 +279,47 @@
       status: 0,
     };
   }
+  const selectApplyOpen = ref(false);
   function recalcRow(row) {
     row.subtotal = Number(row.purchaseQuantity || 0) * Number(row.unitPrice || 0);
   }
   function handleAddDetail() {
     detailList.value.push(emptyDetail());
+  }
+  function selectApply() {
+    selectApplyOpen.value = true;
+  }
+  //子组件emit 父组件@select接收 执行此函数 回填数据
+  function handleApplySelected(apply) {
+    if (!apply) return;
+    // form.value.applyId = apply.applyId;
+    // form.value.applyNo = apply.applyNo;
+    // form.value.purchaseMatter = form.value.purchaseMatter || apply.applyReason || '';
+    // form.value.title = form.value.title || apply.title || '';
+    listApplyItemToBePurchase(apply.applyId)
+      .then((data) => {
+        const rows = data.rows || [];
+        selectApplyItem.value = rows;
+        detailList.value = rows.length
+          ? rows.map((item) => ({
+              ...emptyDetail(),
+              applyId: apply.applyId,
+              assetApplyId: apply.applyId,
+              assetApplyDetailId: item.itemId,
+              assetName: item.assetName || '',
+              specModel: item.specModel || '',
+              unit: item.unit || '',
+              applyQuantity: item.quantity ?? 0,
+              purchaseQuantity: item.quantity ?? 0,
+              unitPrice: item.estimatedPrice ?? 0,
+              subtotal: item.subtotal ?? 0,
+              remark: item.remark || '',
+            }))
+          : [emptyDetail()];
+      })
+      .catch((error) => {
+        proxy.$modal.msgError(error?.msg || '加载申购明细失败');
+      });
   }
   function handleDeleteDetail(index) {
     detailList.value.splice(index, 1);
