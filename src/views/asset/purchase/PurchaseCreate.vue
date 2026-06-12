@@ -292,7 +292,7 @@
   //子组件emit 父组件@select接收 执行此函数 回填数据
   function handleApplySelected(apply) {
     if (!apply) return;
-    // form.value.applyId = apply.applyId;
+    form.value.applyId = apply.applyId;
     // form.value.applyNo = apply.applyNo;
     // form.value.purchaseMatter = form.value.purchaseMatter || apply.applyReason || '';
     // form.value.title = form.value.title || apply.title || '';
@@ -300,6 +300,9 @@
       .then((data) => {
         const rows = data.rows || [];
         selectApplyItem.value = rows;
+        if (rows.length === 0) {
+          proxy.$modal.msgWarning('该采购单已完成');
+        }
         detailList.value = rows.length
           ? rows.map((item) => ({
               ...emptyDetail(),

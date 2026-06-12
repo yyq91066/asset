@@ -68,3 +68,13 @@ export function delPurchase(guid) {
     method: 'post',
   });
 }
+
+export function submitPurchaseFlow(guid) {
+  return request({
+    url: '/asset/purchase/submit',
+    method: 'POST',
+    params: {
+      purchaseId: guid,
+    },
+  });
+}
